@@ -7316,7 +7316,6 @@ El orden del To-Be Product Backlog sigue el valor para el negocio definido en el
 Las correcciones directas identificadas en la auditoría (enlaces rotos de la Landing, texto "null" en el inicio de sesión, datos de contacto de relleno, entre otras) no forman parte de este backlog de experimentación, porque no responden ninguna pregunta: se implementan como *hotfixes* y se registran en la sección 6.4.2.4. En particular, la reparación de los enlaces de la Landing es requisito previo de E1, ya que la condición de control debe tener destinos funcionales.
 
 
-
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
 #### 8.3.3.1. To-Be Sprint Backlogs
