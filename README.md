@@ -7367,6 +7367,113 @@ Las correcciones directas identificadas en la auditoría (enlaces rotos de la La
 
 #### 8.3.4.2. Registro de Entrevistas
 
+Las sesiones de validación *To-Be* se realizaron con **4 participantes** representativos de nuestros segmentos objetivo (**2 del Segmento Objetivo #1** y **2 del Segmento Objetivo #2**), quienes interactuaron con las versiones actualizadas de la **Landing Page**, el **Frontend Web** y la **Aplicación Móvil** de **NeuroZen** aplicando el protocolo de pensamiento en voz alta (*Thinking Aloud*).
+
+---
+
+##### Segmento Objetivo #1: Trabajadores formales con jornadas extensas
+
+###### Entrevista de Validación To-Be — [Nombres y Apellidos] (Landing Page + Frontend Web)
+
+*   **Nombres y Apellidos:** `[Completar nombres y apellidos]`
+*   **Sexo:** `[Femenino / Masculino]`
+*   **Edad:** `[Edad]` años
+*   **Distrito de residencia:** `[Distrito]`
+*   **Ocupación / Sector:** `[Cargo, sector y duración habitual de la jornada laboral]`
+*   **Plataformas validadas:** Landing Page (Escritorio) y Frontend Web Application (`https://neurozen-web-frontend.vercel.app`) — versión *To-Be*
+*   **Duración / Timing en el video:** `[mm:ss]`
+*   **URL del video:** `[Insertar enlace público al video de validación To-Be]`
+
+<p align="center">
+  <img src="assets/cap8/entrevistaToBeWeb1.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 1" width="700px" />
+</p>
+<p align="center"><b>Figura 8.3.4.1.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Frontend Web (Segmento 1).</p>
+
+**Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
+
+`[Redactar un párrafo describiendo el perfil del entrevistado, su experiencia navegando la Landing Page y el Frontend Web actualizado, cómo le fue en las tareas asignadas de la versión To-Be, qué mejoras valoró frente a la versión anterior y qué sugerencias comentó al cierre.]`
+
+---
+
+###### Entrevista de Validación To-Be — [Nombres y Apellidos] (Landing Page + Frontend Web)
+
+*   **Nombres y Apellidos:** `[Completar nombres y apellidos]`
+*   **Sexo:** `[Femenino / Masculino]`
+*   **Edad:** `[Edad]` años
+*   **Distrito de residencia:** `[Distrito]`
+*   **Ocupación / Sector:** `[Cargo, sector y duración habitual de la jornada laboral]`
+*   **Plataformas validadas:** Landing Page (Escritorio) y Frontend Web Application (`https://neurozen-web-frontend.vercel.app`) — versión *To-Be*
+*   **Duración / Timing en el video:** `[mm:ss]`
+*   **URL del video:** `[Insertar enlace público al video de validación To-Be]`
+
+<p align="center">
+  <img src="assets/cap8/entrevistaToBeWeb2.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 1" width="700px" />
+</p>
+<p align="center"><b>Figura 8.3.4.2.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Frontend Web (Segmento 1).</p>
+
+**Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
+
+`[Redactar un párrafo describiendo el perfil del entrevistado, su experiencia navegando la Landing Page y el Frontend Web actualizado, cómo le fue en las tareas asignadas de la versión To-Be, qué mejoras valoró frente a la versión anterior y qué sugerencias comentó al cierre.]`
+
+---
+
+##### Segmento Objetivo #2: Trabajadores informales o con horarios flexibles
+
+###### Entrevista de Validación To-Be — Ariana Robles (Aplicación Móvil)
+
+*   **Nombres y Apellidos:** Ariana Robles
+*   **Sexo:** Femenino
+*   **Edad:** 20 años
+*   **Distrito de residencia:** Santa Eulalia
+*   **Ocupación / Sector:** Trabajadora independiente; atiende pedidos y clientes desde su celular durante casi todo el día (horarios variables sin hora fija de desconexión)
+*   **Plataforma validada:** Aplicación Móvil Nativa Android (NeuroZen — versión *To-Be*)
+*   **Duración / Timing en el video:** 6:37 min
+*   **URL del video:** [https://drive.google.com/file/d/18h-XsfVS90z5Cu_DFwWqPEq2JA0DTpmy/view?usp=sharing](https://drive.google.com/file/d/18h-XsfVS90z5Cu_DFwWqPEq2JA0DTpmy/view?usp=sharing)
+
+<p align="center">
+  <img src="assets/cap8/entrevistaToBeMovil.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 2 (Ariana Robles)" width="700px" />
+</p>
+<p align="center"><b>Figura 8.3.4.3.</b> Captura de cuadro de video durante la validación To-Be de la Aplicación Móvil (Segmento 2 — Ariana Robles).</p>
+
+**Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
+
+Durante la sesión de validación *To-Be*, Ariana Robles (20 años, Santa Eulalia), trabajadora independiente con horarios variables, evaluó las mejoras implementadas en la aplicación móvil nativa de NeuroZen. Al comparar esta actualización con la versión probada anteriormente, destacó positivamente que ahora puede visualizar su nivel de estrés en la parte superior apenas abre la pantalla principal sin necesidad de desplazarse, lo que vuelve la información más clara y permite un recorrido mucho más rápido. Respecto a su rutina diaria sin horario fijo, señaló que utilizaría ZenBot y los ejercicios rápidos de respiración principalmente en las tardes, cuando se acumulan los pedidos o los clientes solicitan cambios de último minuto, así como por la noche antes de dormir para desconectarse del trabajo. Asimismo, confirmó que usaría la aplicación de manera constante durante sus pausas cortas porque no le quita tiempo, y valoró especialmente la vibración incorporada en los ejercicios de respiración guiada, ya que le permite cerrar los ojos para relajarse sin mirar la pantalla. Como recomendación para una futura versión, sugirió añadir recordatorios automáticos que la ayuden a desconectarse del trabajo al finalizar la noche.
+
+---
+
+###### Entrevista de Validación To-Be — [Nombres y Apellidos] (Landing Page + Aplicación Móvil)
+
+*   **Nombres y Apellidos:** `[Completar nombres y apellidos]`
+*   **Sexo:** `[Femenino / Masculino]`
+*   **Edad:** `[Edad]` años
+*   **Distrito de residencia:** `[Distrito]`
+*   **Ocupación / Sector:** `[Actividad independiente / horario flexible]`
+*   **Plataformas validadas:** Landing Page (Vista responsiva móvil) y Aplicación Móvil Nativa Android (NeuroZen — versión *To-Be*)
+*   **Duración / Timing en el video:** `[mm:ss]`
+*   **URL del video:** `[Insertar enlace público al video de validación To-Be]`
+
+<p align="center">
+  <img src="assets/cap8/entrevistaToBeMovil2.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 2" width="700px" />
+</p>
+<p align="center"><b>Figura 8.3.4.4.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Aplicación Móvil (Segmento 2).</p>
+
+**Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
+
+`[Redactar un párrafo describiendo el perfil del entrevistado, su experiencia navegando la versión To-Be desde el celular, cómo le fue en las tareas asignadas, qué mejoras valoró frente a la versión anterior y qué sugerencias comentó al cierre.]`
+
+---
+
+##### Tabla Resumen de las Sesiones de Validación To-Be
+
+| Participante | Segmento | Edad | Plataformas Evaluadas | Tareas Evaluadas (To-Be) | Tasa de Éxito | Apreciaciones y Hallazgos Principales |
+| :--- | :--- | :---: | :--- | :--- | :---: | :--- |
+| `[Nombres y Apellidos]` | Segmento 1 (Formal / Jornada extensa) | `[Edad]` años | Landing Page + Frontend Web *To-Be* | `[Listar tareas validadas en Web]` | `[X %]` | `[Resumir mejoras confirmadas y observaciones del participante]` |
+| `[Nombres y Apellidos]` | Segmento 1 (Formal / Jornada extensa) | `[Edad]` años | Landing Page + Frontend Web *To-Be* | `[Listar tareas validadas en Web]` | `[X %]` | `[Resumir mejoras confirmadas y observaciones del participante]` |
+| **Ariana Robles** | Segmento 2 (Flexible / Independiente) | 20 años | Aplicación Móvil Android *To-Be* | • Visualización del nivel de estrés en *Home*<br>• Uso rápido de ZenBot y respiración guiada<br>• Validación de mejoras frente a la versión *As-Is* | 100 % | • Valora ver el nivel de estrés en la parte superior sin desplazarse y un recorrido más rápido.<br>• Usaría ZenBot y respiración en las tardes (picos de pedidos) y en la noche antes de dormir.<br>• Destaca la vibración en respiración guiada para relajarse con los ojos cerrados; sugiere recordatorios nocturnos de desconexión. |
+| `[Nombres y Apellidos]` | Segmento 2 (Flexible / Independiente) | `[Edad]` años | Landing Page + App Móvil *To-Be* | `[Listar tareas validadas en Móvil]` | `[X %]` | `[Resumir mejoras confirmadas y observaciones del participante]` |
+
+**Análisis general de las sesiones To-Be:** en la validación móvil con Ariana Robles (Segmento 2) se confirmó que las mejoras aplicadas en la jerarquía visual de la pantalla principal y la guía háptica en los ejercicios de respiración redujeron la fricción percibida en la versión *As-Is*, favoreciendo su uso en pausas breves. `[Completar esta síntesis integrando los resultados de las dos entrevistas del Segmento 1 y la segunda entrevista del Segmento 2 una vez registradas.]`
+
 ## 8.4. Experiment Aftermath & Analysis
 
 ### 8.4.1. Analysis and Interpretation of Results
