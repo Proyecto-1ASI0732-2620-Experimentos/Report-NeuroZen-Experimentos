@@ -6089,7 +6089,7 @@ El job **smoke** depende de `quality` y ejecuta las pruebas instrumentadas en un
 | :---: | :--- | :--- | :--- |
 | 1 | Enable KVM | Habilita la aceleración por hardware del runner para el emulador | — |
 | 2 | Instrumented tests on emulator | `reactivecircus/android-emulator-runner@v2` (API 34, `x86_64`, `google_apis`, animaciones desactivadas) con `./gradlew connectedDebugAndroidTest` | Se detiene el pipeline |
-| 3 | Instrumented reports | Artefacto `android-test-reports` | Se ejecuta siempre |
+| 3 | Instrumented reports | Artefacto `android-test-reports` | Se ejecuta siempre | 
 
 ```yaml
 quality:
