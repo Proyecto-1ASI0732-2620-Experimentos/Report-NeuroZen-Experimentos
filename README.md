@@ -4882,6 +4882,37 @@ En el **User Flow 3 (Búsqueda de Psicólogo y Reserva de Cita)**, revisó el di
 
 ---
 
+##### Entrevista de Validación N.° 2 (Landing Page + Frontend Web)
+
+*   **Nombres y Apellidos:** Trevor Hernandez
+*   **Sexo:** Masculino
+*   **Edad:** 23 años
+*   **Distrito de residencia:** Comas
+*   **Ocupación / Sector:** Cajero en PlazaVea
+*   **Plataformas validadas:** Landing Page (Escritorio) y Frontend Web Application (`https://neurozen-web-frontend.vercel.app`)
+*   **Timing en el video consolidado:** 11:19 min
+*   **URL directa al segmento del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231g054_upc_edu_pe/IQAXehsRmt8wQLNuxWVSmJs1AUroKl5TPVGm1AsDWVONxMw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=K3eqxK]([https://drive.google.com/file/d/1LBCIiYV4D1FKabvFvr7FKUgq7WgQqHeT/view?usp=sharing](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231g054_upc_edu_pe/IQAXehsRmt8wQLNuxWVSmJs1AUroKl5TPVGm1AsDWVONxMw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=K3eqxK))
+
+<p align="center">
+  <img src="assets/cap6/evidencia_web_validacion_trevor.jpeg" alt="Captura de video - Entrevista de Validación Segmento 2 (23 años)" width="700px" />
+</p>
+<p align="center"><b>Figura 6.3.2.1.</b> Captura de cuadro de video durante la validación de Landing Page y Frontend Web (Segmento 1).</p>
+
+**Resumen descriptivo de apreciaciones respecto a las tareas asignadas:**
+
+Al iniciar la sesión, Trevor se presentó como trabajador de PlazaVea en el área de cajeros e indica que presenta cierto grado de estrés.
+
+Exploró primero la **Landing Page** desde el navegador de escritorio. Destacó que la landing page es llamativa para los usuarios e incita a uno a probar la aplicación, además le gusto el hecho que la landing este traducida al inglés. Al ejecutar el **User Flow 1 (Registro e Inicio de Sesión)** en el Frontend Web, se registró con su correo, completó el formulario sin errores y valoró que se solicite explícitamente el consentimiento informado sobre datos de salud.
+
+Durante el **User Flow 2 (Autoevaluación de Estrés PSS-10)**, respondió las 10 preguntas en menos de dos minutos y obtuvo un puntaje de **19/40 (Estrés Moderado/Bajo)**. Comentó que la escala de opciones es clara y que recibir el puntaje inmediato con recomendaciones puntuales le ayudó a notar que su nivel de estrés no es grave lo cual le dio un alivio.
+
+En el **User Flow 3 (Búsqueda de Psicólogo y Reserva de Cita)**, revisó el directorio de profesionales y señaló que los precios son un poco altos para lo que normalmente cobran los psicólogos
+fuera de la aplicación. Aún así, el registro de su cita fue exitoso y muy sencillo, indicó que le gusta que haya un apartado para ver su historial de citas reservadas y terminadas.
+
+**Preguntas de cierre:** Trevor indicó que la aplicación le fue útil para ver su nivel de estrés, señaló que los ejercicios de respiración son interactivos y bien logrados, le pareció que la aplicación es intuitiva y amigable, aunque precisó en la necesidad de añadir una pasarela de pagos para las citas además de expresar una inconformidad con los precios de los psicólogos.
+
+---
+
 #### Segmento Objetivo #2: Trabajadores informales o con horarios flexibles
 
 ##### Entrevista de Validación N.° 2 (Landing Page + Aplicación Móvil)
