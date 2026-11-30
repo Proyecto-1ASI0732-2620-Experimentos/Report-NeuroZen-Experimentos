@@ -4988,6 +4988,34 @@ fuera de la aplicación. Aún así, el registro de su cita fue exitoso y muy sen
 
 ---
 
+##### Entrevista de Validación N.° 3 (Landing Page + Frontend Web)
+
+-   **Nombres y Apellidos:** Fiorella López
+-   **Sexo:** Femenino
+-   **Edad:** 23 años
+-   **Distrito de residencia:** Jesús María
+-   **Ocupación / Sector:** Analista administrativa en una empresa de logística
+-   **Plataformas validadas:** Landing Page (Escritorio) y Frontend Web Application (`https://neurozen-web-frontend.vercel.app`)
+-   **Timing en el video consolidado:** 6:46 min
+-   **URL directa al segmento del video:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u202321774_upc_edu_pe/IQAi6jdA-Le7SqbT-f7DF6WhAXiwh8BvZn399n_1s3mJ2yU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=9albwx
+
+<p align="center">
+  <img src="assets/cap8/evidencia_web_validacion_fiorella.jpeg" alt="Captura de video - Entrevista de Validación Segmento 1 (23 años)" width="700px" />
+</p>
+<p align="center"><b>Figura 8.3.4.3.</b> Captura de cuadro de video durante la validación de Landing Page y Frontend Web (Segmento 1).</p>
+
+**Resumen descriptivo de apreciaciones respecto a las tareas asignadas:**
+
+Al iniciar la sesión, Fiorella se presentó como analista administrativa en una empresa de logística con una jornada laboral formal extensa frente a la computadora, indicando que habitualmente no utiliza aplicaciones de bienestar por falta de tiempo durante su horario de trabajo.
+
+Exploró primero la **Landing Page** desde el navegador de escritorio para revisar las tarifas disponibles antes de crear una cuenta (Tarea 1 - Guion A3). Destacó que la estructura comparativa de los tres planes es clara y permite distinguir de inmediato qué incluye el plan **Básico (Gratis)** frente a las opciones de pago (**Avanzado** y **Profesional Zen+**), además de resaltar el buen contraste visual del botón **"Comenzar gratis"**. Como observación puntual, señaló que los precios de los planes de pago figuran en dólares (`$3.50` y `$7.80` / mes) en lugar de soles peruanos, por lo que tendría que calcular el cambio, aunque confirmó que el acceso gratuito es directo para empezar a probar la plataforma.
+
+Al pasar al **Frontend Web** para ejecutar el registro de un evento estresante (Tarea 2 - Guion A3), simuló una reunión de coordinación en la oficina donde le adelantaron la entrega de reportes mensuales. Seleccionó la categoría correspondiente, ajustó el nivel de estrés en la escala única del 1 al 10 y describió brevemente la situación. Indicó que el formulario es intuitivo, que el botón **"Guardar Registro"** tiene un contraste alto que permite ubicarlo al instante y que ver el evento almacenado de inmediato en el panel lateral derecho ("Tus registros") le dio seguridad de que la información se guardó correctamente.
+
+**Preguntas de cierre:** Fiorella afirmó que le quedó completamente claro qué incluye el plan gratuito y cómo escalan los beneficios en los planes de pago. Señaló que registrar un desencadenante de estrés es un proceso muy rápido y práctico que sí realizaría durante su jornada de oficina después de una reunión tensa, destacando la claridad visual y la facilidad de uso de la plataforma web.
+
+---
+
 #### Segmento Objetivo #2: Trabajadores informales o con horarios flexibles
 
 ##### Entrevista de Validación N.° 2 (Landing Page + Aplicación Móvil)
@@ -7872,6 +7900,29 @@ Las sesiones de validación *To-Be* se realizaron con **3 participantes** repres
 **Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
 
 Al inicio de la entrevista, Trevor indicó que su presupuesto máximo para una atención es de 100 dólares, y no tuvo dificultad para encontrar en la plataforma un psicólogo dentro de ese monto. Le pareció útil ver de antemano, en un formato familiar tipo calendario, qué días y horas tiene disponibles el psicólogo seleccionado. Durante la reserva se confundió y eligió un horario equivocado, y resaltó la facilidad con la que pudo cambiarlo antes de confirmar. Por último, expresó que la página le generó confianza por la información que muestra de los psicólogos disponibles para reservar una atención.
+
+---
+
+###### Entrevista de Validación To-Be N.° 2 — Fiorella López (Landing Page + Frontend Web)
+
+-   **Nombres y Apellidos:** Fiorella López
+-   **Sexo:** Femenino
+-   **Edad:** 23 años
+-   **Distrito de residencia:** Jesús María
+-   **Ocupación / Sector:** Analista administrativa en una empresa de logística, sector privado, con jornada de 9.5 horas de lunes a viernes
+-   **Moderador:** Requena Gutierrez, Diego Gabriel
+-   **Plataformas validadas:** Landing Page (Escritorio) y Frontend Web Application (`https://neurozen-web-frontend.vercel.app`) — versión *To-Be*
+-   **Duración / Timing en el video:** 6:46 min
+-   **URL del video:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u202321774_upc_edu_pe/IQAi6jdA-Le7SqbT-f7DF6WhAXiwh8BvZn399n_1s3mJ2yU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=9albwx
+
+<p align="center">
+  <img src="assets/cap8/entrevistaToBeWeb2.jpeg" alt="Captura de video - Entrevista de Validación To-Be Segmento 1 (Fiorella López)" width="700px" />
+</p>
+<p align="center"><b>Figura 8.3.4.2.2.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Frontend Web (Segmento 1 — Fiorella López).</p>
+
+**Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
+
+Al inicio de la entrevista, Fiorella indicó que trabaja de forma presencial en oficina durante jornadas extensas y que no suele utilizar aplicaciones de bienestar por falta de tiempo[cite: 7]. Al revisar la sección de planes en la Landing Page, destacó que la estructura comparativa permite diferenciar con claridad qué incluye el plan gratuito frente a las opciones de pago y resaltó la legibilidad de los botones de acción, aunque observó que los precios continúan mostrándose en dólares en lugar de soles[cite: 7, 17]. Posteriormente, al registrar un evento estresante de una reunión laboral en el Frontend Web, resaltó la rapidez del formulario, el buen contraste visual del botón **"Guardar Registro"** y la confirmación inmediata en la lista lateral de registros[cite: 7, 16]. Por último, expresó que el flujo le resultó práctico e intuitivo para usarlo en pausas breves durante su horario de trabajo[cite: 8].
 
 ---
 
