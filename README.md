@@ -1,4 +1,4 @@
-# Informe del Trabajo AV2
+# Informe del Trabajo TB2
 <div>
   <p align="center"><img src="assets/upc-logo.png" alt="Logo UPC" width="150px" /></p>
   <p align="center">Universidad Peruana de Ciencias Aplicadas</p>
@@ -55,7 +55,7 @@
 
 <div>
   
-  <p align="center"><b>Septiembre, 2026</b></p>
+  <p align="center"><b>Noviembre, 2026</b></p>
 </div>
 
 ---
