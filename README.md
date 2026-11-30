@@ -7373,25 +7373,25 @@ Las sesiones de validación *To-Be* se realizaron con **4 participantes** repres
 
 ##### Segmento Objetivo #1: Trabajadores formales con jornadas extensas
 
-###### Entrevista de Validación To-Be — [Nombres y Apellidos] (Landing Page + Frontend Web)
+###### Entrevista de Validación To-Be N° 1 — Miguel Angel Vila Guillen (Landing Page + Frontend Web)
 
-*   **Nombres y Apellidos:** `[Completar nombres y apellidos]`
-*   **Sexo:** `[Femenino / Masculino]`
-*   **Edad:** `[Edad]` años
-*   **Distrito de residencia:** `[Distrito]`
-*   **Ocupación / Sector:** `[Cargo, sector y duración habitual de la jornada laboral]`
+*   **Nombres y Apellidos:** Trevor Hernandez
+*   **Sexo:** Masculino
+*   **Edad:** 23 años
+*   **Distrito de residencia:** Comas
+*   **Ocupación / Sector:** Cajero en PlazaVea - Sector Privado - Jornada de 10 horas L - V
 *   **Plataformas validadas:** Landing Page (Escritorio) y Frontend Web Application (`https://neurozen-web-frontend.vercel.app`) — versión *To-Be*
-*   **Duración / Timing en el video:** `[mm:ss]`
-*   **URL del video:** `[Insertar enlace público al video de validación To-Be]`
+*   **Duración / Timing en el video:** 05:04
+*   **URL del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231g054_upc_edu_pe/IQAPdaOnOuthQY3u2xRCRZpYAWv4wyu5up33xWtay7vzlOQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L3uLJG](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231g054_upc_edu_pe/IQAPdaOnOuthQY3u2xRCRZpYAWv4wyu5up33xWtay7vzlOQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L3uLJG)
 
 <p align="center">
-  <img src="assets/cap8/entrevistaToBeWeb1.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 1" width="700px" />
+  <img src="assets/cap8/entrevistaToBeWeb1.jpeg" alt="Captura de video - Entrevista de Validación To-Be Segmento 1" width="700px" />
 </p>
 <p align="center"><b>Figura 8.3.4.1.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Frontend Web (Segmento 1).</p>
 
 **Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
 
-`[Redactar un párrafo describiendo el perfil del entrevistado, su experiencia navegando la Landing Page y el Frontend Web actualizado, cómo le fue en las tareas asignadas de la versión To-Be, qué mejoras valoró frente a la versión anterior y qué sugerencias comentó al cierre.]`
+El entrevistado indicó al inicio de esta entrevista que su presupuesto máximo para para las atenciones es de 100$, lo cual no fue difícil de encontrar en la aplicación. Le pareció útil ver de antemano en un formato familiar tipo calendario que días y horas tiene disponible el psicólogo seleccionado. Trevor resaltó la facilidad con la que uno puede cambiar el horario de la cita a reservar luego de que se confundió y asignó un horario erróneo. Por último expresó que la página le generó confianza sobre la información brindada de los psicólogos disponibles para reservar una atención.
 
 ---
 
