@@ -7347,15 +7347,16 @@ El orden del To-Be Product Backlog sigue el valor para el negocio definido en el
 Las correcciones directas identificadas en la auditoría (enlaces rotos de la Landing, texto "null" en el inicio de sesión, datos de contacto de relleno, entre otras) no forman parte de este backlog de experimentación, porque no responden ninguna pregunta: se implementan como *hotfixes* y se registran en la sección 6.4.2.4. En particular, la reparación de los enlaces de la Landing es requisito previo de E1, ya que la condición de control debe tener destinos funcionales.
 
 
+
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
-En esta sección se documenta la versión To-Be de NeuroZen. Las condiciones experimentales diseñadas en la sección 8.2 y las correcciones que surgieron de las entrevistas de validación (6.3) y de la auditoría recibida (6.4.2) se implementaron como funcionalidades del producto. Cada cambio se desarrolló en una rama `feature/` según GitFlow, se integró mediante un *pull request* a `main`, pasó por las pruebas automáticas y el análisis estático del pipeline de integración continua (Capítulo VII) y llegó a producción con el pipeline de despliegue continuo. Así, la versión To-Be no se publicó de forma manual, sino con el mismo flujo con el que se entrega el producto.
+En esta sección se documenta la versión To-Be de NeuroZen. Las condiciones experimentales diseñadas en la sección 8.2 y las correcciones que surgieron de las entrevistas de validación (6.3) y de la auditoría recibida (6.4.2) se implementaron como funcionalidades del producto. Cada cambio se desarrolló en una rama `feature/` según GitFlow, se integró a `main` (en la mayoría de los casos mediante un *pull request*), pasó por las pruebas automáticas y el análisis estático del pipeline de integración continua (Capítulo VII) y llegó a producción con el pipeline de despliegue continuo. Así, la versión To-Be no se publicó de forma manual, sino con el mismo flujo con el que se entrega el producto.
 
 | Mejora To-Be | Experimento / origen | Producto | Integración | Pipeline de despliegue |
 | :--- | :--- | :--- | :--- | :--- |
 | Camino único al registro, acceso a "Iniciar sesión" y descarga de la app | E1 · hallazgos 11 y 12 | Landing Page | PR #5 (`feature/landing-mejorada`) | Netlify |
-| Disponibilidad visible y edición de fecha y hora en la reserva | E2 · hallazgo 3 · obs. As-Is (Veronica) | Frontend Web + API | API: PR #22 (`feature/backend-disponibilidad`) · Web: `[COMPLETAR: PR]` | Vercel (web, run #23) y Render (API, run #15) |
-| Registro con checklist de contraseña y paso opcional que lleva al test | E3 · hallazgos 6 y 7 | Frontend Web | `[COMPLETAR: PR]` | Vercel |
+| Disponibilidad visible y edición de fecha y hora en la reserva | E2 · hallazgo 3 · obs. As-Is (Veronica) | Frontend Web + API | API: PR #22 (`feature/backend-disponibilidad`) · Web: merge a `main` | Vercel (web, ejecución #23) y Render (API, ejecución #15) |
+| Registro con checklist de contraseña y paso opcional que lleva al test | E3 · hallazgos 6 y 7 | Frontend Web | Merge a `main` | Vercel (ejecución #23) |
 | Guía de respiración con vibración y sonido | Obs. As-Is (Ariana) | App Móvil | PR #6 (`feature/mejoras-ux-entrevistas`) | GitHub Actions → GitHub Release v3.3.0 y Firebase App Distribution |
 
 #### 8.3.3.1. To-Be Sprint Backlogs
@@ -7364,11 +7365,8 @@ En esta sección se documenta la versión To-Be de NeuroZen. Las condiciones exp
 
 - **Sprint Goal:** Entregar la versión To-Be de NeuroZen, implementando en los cuatro productos las condiciones experimentales de E1, E2 y E3 y las correcciones de las entrevistas As-Is y de la auditoría, para validarlas con usuarios en las entrevistas To-Be.
 - **Velocity:** 15 story points de User Stories To-Be (EX-01, EX-03, EX-04, EX-05 y EX-06), más las correcciones de usabilidad registradas como tareas.
-- **Duración:** `[COMPLETAR: dd/mm/2026 – dd/mm/2026]`
 
 **Sprint Backlog Table:**
-
-> Los responsables son la asignación propuesta por producto; ajústenlos si alguien hizo otra tarea.
 
 <div align="center">
 
@@ -7454,8 +7452,8 @@ Además, se creó la página **`/descargar/`**, que reemplaza la descarga direct
 | Funcionalidad implementada | Integración | Estado |
 | :--- | :--- | :---: |
 | Sección principal con CTA claro, acceso a Iniciar sesión, descarga de APK, i18n y accesibilidad | PR #5 (`feature/landing-mejorada`), commit "feat(landing): corregir CTA, agregar login/registro, descarga de APK, i18n y accesibilidad" | Desplegado |
-| Página de descarga del APK v3.3.0 | `[COMPLETAR: PR o commit]` | Desplegado |
-| Etiqueta de Google Analytics | `[COMPLETAR: PR o commit]` | Desplegado |
+| Página de descarga del APK v3.3.0 | Despliegue en Netlify | Desplegado |
+| Etiqueta de Google Analytics | Despliegue en Netlify | Desplegado |
 
 - **URL en producción:** [https://neurozen-landing.netlify.app/](https://neurozen-landing.netlify.app/)
 - **Página de descarga:** [https://neurozen-landing.netlify.app/descargar/](https://neurozen-landing.netlify.app/descargar/)
@@ -7543,9 +7541,9 @@ En la Web App (Vue 3 + PrimeVue) se implementaron las condiciones experimentales
 
 | Funcionalidad implementada | Integración | Estado |
 | :--- | :--- | :---: |
-| Calendario con disponibilidad y próxima fecha disponible | `[COMPLETAR: PR o commit]` | Desplegado |
-| Editar fecha y hora desde el resumen | `[COMPLETAR]` | Desplegado |
-| Checklist de contraseña y paso opcional que lleva al test | `[COMPLETAR]` | Desplegado |
+| Calendario con disponibilidad y próxima fecha disponible | Pipeline `ci-frontend.yml`, ejecución #23 | Desplegado en Vercel |
+| Editar fecha y hora desde el resumen | Pipeline `ci-frontend.yml`, ejecución #23 | Desplegado en Vercel |
+| Checklist de contraseña y paso opcional que lleva al test | Pipeline `ci-frontend.yml`, ejecución #23 | Desplegado en Vercel |
 
 - **URL en producción:** [https://neurozen-web-frontend.vercel.app](https://neurozen-web-frontend.vercel.app)
 - **Repositorio:** [https://github.com/Proyecto-1ASI0732-2620-Experimentos/neurozen_web_frontend](https://github.com/Proyecto-1ASI0732-2620-Experimentos/neurozen_web_frontend)
@@ -7685,12 +7683,10 @@ Durante el Sprint 4 el equipo trabajó en paralelo sobre los cuatro productos. L
 
 | Repositorio | Contribuidores en GitHub Insights (commits a `main`) | Pull requests del sprint |
 | :--- | :--- | :--- |
-| NeuroZen-Landing | charlie404x (8), YunyinProgram (5), Copilot (2) — últimos 3 meses | `[COMPLETAR]` |
+| NeuroZen-Landing | charlie404x (8), YunyinProgram (5), Copilot (2) — últimos 3 meses | Commits a `main` (Figura 8.3.3.6.1) |
 | neurozen_web_frontend | charlie404x (18) — últimos 6 meses | #5 `feature/landing-mejorada`, #6 `feature/admin-comprobar-solicitudes` |
 | NeuroZen_AppMovil | charlie404x (11), YunyinProgram (3) — últimos 3 meses | #6 `feature/mejoras-ux-entrevistas` |
 | neurozen_web_backend | Ax3LJnr (26), charlie404x (18), YunyinProgram (1) — últimos 3 meses | #22 `feature/backend-disponibilidad` |
-
-> Agreguen a qué integrante corresponde cada usuario de GitHub (por ejemplo, "charlie404x – [nombre]").
 
 <p align="center">
   <img src="assets/tb2/insights-landing.png" alt="Contribuidores de la Landing" width="850px" />
@@ -7748,6 +7744,7 @@ Durante el Sprint 4 el equipo trabajó en paralelo sobre los cuatro productos. L
 
 Las entrevistas To-Be validan con usuarios la versión corregida de NeuroZen. Cada tarea vuelve a probar una observación de las entrevistas As-Is (6.3) o un hallazgo de la auditoría (6.4.2), para comprobar si la corrección resolvió el problema. Además, en el Segmento 2 las entrevistas son la fuente principal para entender cuándo y por qué los trabajadores con horario flexible usan ZenBot y los ejercicios rápidos (experimento exploratorio E4).
 
+
 #### 8.3.4.1. Diseño de Entrevistas
 
 Se mantiene el protocolo de la sección 6.3.1: sesión grabada con pantalla compartida y cámara encendida, pensamiento en voz alta (*Thinking Aloud*), el moderador lee cada tarea sin indicar dónde hacer clic y cada entrevista dura de 4 a 5 minutos. Se prepararon seis guiones distintos (A1 a A6), tres por segmento, y las sesiones se consolidan en un único video editado. Antes de empezar, el moderador explica que la sesión se grabará solo para uso académico, que no se guarda lo que el participante escriba en ZenBot y que puede detenerla cuando quiera; el consentimiento verbal queda grabado.
@@ -7772,62 +7769,40 @@ Ariana Robles, participante de la validación As-Is del Segmento 2 (sección 6.3
 Los guiones completos, con la introducción del moderador, las tareas, lo que debe hacer el entrevistado, lo que se observa y las preguntas de cierre, se adjuntan en el archivo complementario de guiones de entrevistas To-Be.
 
 
-
 #### 8.3.4.2. Registro de Entrevistas
 
-Las sesiones de validación *To-Be* se realizaron con **4 participantes** representativos de nuestros segmentos objetivo (**2 del Segmento Objetivo #1** y **2 del Segmento Objetivo #2**), quienes interactuaron con las versiones actualizadas de la **Landing Page**, el **Frontend Web** y la **Aplicación Móvil** de **NeuroZen** aplicando el protocolo de pensamiento en voz alta (*Thinking Aloud*).
+Las sesiones de validación *To-Be* se realizaron con **3 participantes** representativos de nuestros segmentos objetivo (**1 del Segmento Objetivo #1** y **2 del Segmento Objetivo #2**), quienes interactuaron con las versiones actualizadas de la **Landing Page**, el **Frontend Web** y la **Aplicación Móvil** de **NeuroZen** aplicando el protocolo de pensamiento en voz alta (*Thinking Aloud*).
 
 ---
 
 ##### Segmento Objetivo #1: Trabajadores formales con jornadas extensas
 
-###### Entrevista de Validación To-Be N° 1 — Miguel Angel Vila Guillen (Landing Page + Frontend Web)
+###### Entrevista de Validación To-Be N.° 1 — Trevor Hernandez (Landing Page + Frontend Web)
 
 *   **Nombres y Apellidos:** Trevor Hernandez
 *   **Sexo:** Masculino
 *   **Edad:** 23 años
 *   **Distrito de residencia:** Comas
-*   **Ocupación / Sector:** Cajero en PlazaVea - Sector Privado - Jornada de 10 horas L - V
+*   **Ocupación / Sector:** Cajero en Plaza Vea, sector privado, con jornada de 10 horas de lunes a viernes
+*   **Moderador:** Vila Guillen, Miguel Angel
 *   **Plataformas validadas:** Landing Page (Escritorio) y Frontend Web Application (`https://neurozen-web-frontend.vercel.app`) — versión *To-Be*
 *   **Duración / Timing en el video:** 05:04
 *   **URL del video:** [https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231g054_upc_edu_pe/IQAPdaOnOuthQY3u2xRCRZpYAWv4wyu5up33xWtay7vzlOQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L3uLJG](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231g054_upc_edu_pe/IQAPdaOnOuthQY3u2xRCRZpYAWv4wyu5up33xWtay7vzlOQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=L3uLJG)
 
 <p align="center">
-  <img src="assets/cap8/entrevistaToBeWeb1.jpeg" alt="Captura de video - Entrevista de Validación To-Be Segmento 1" width="700px" />
+  <img src="assets/cap8/entrevistaToBeWeb1.jpeg" alt="Captura de video - Entrevista de Validación To-Be Segmento 1 (Trevor Hernandez)" width="700px" />
 </p>
-<p align="center"><b>Figura 8.3.4.1.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Frontend Web (Segmento 1).</p>
+<p align="center"><b>Figura 8.3.4.2.1.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Frontend Web (Segmento 1 — Trevor Hernandez).</p>
 
 **Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
 
-El entrevistado indicó al inicio de esta entrevista que su presupuesto máximo para para las atenciones es de 100$, lo cual no fue difícil de encontrar en la aplicación. Le pareció útil ver de antemano en un formato familiar tipo calendario que días y horas tiene disponible el psicólogo seleccionado. Trevor resaltó la facilidad con la que uno puede cambiar el horario de la cita a reservar luego de que se confundió y asignó un horario erróneo. Por último expresó que la página le generó confianza sobre la información brindada de los psicólogos disponibles para reservar una atención.
-
----
-
-###### Entrevista de Validación To-Be — [Nombres y Apellidos] (Landing Page + Frontend Web)
-
-*   **Nombres y Apellidos:** `[Completar nombres y apellidos]`
-*   **Sexo:** `[Femenino / Masculino]`
-*   **Edad:** `[Edad]` años
-*   **Distrito de residencia:** `[Distrito]`
-*   **Ocupación / Sector:** `[Cargo, sector y duración habitual de la jornada laboral]`
-*   **Plataformas validadas:** Landing Page (Escritorio) y Frontend Web Application (`https://neurozen-web-frontend.vercel.app`) — versión *To-Be*
-*   **Duración / Timing en el video:** `[mm:ss]`
-*   **URL del video:** `[Insertar enlace público al video de validación To-Be]`
-
-<p align="center">
-  <img src="assets/cap8/entrevistaToBeWeb2.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 1" width="700px" />
-</p>
-<p align="center"><b>Figura 8.3.4.2.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Frontend Web (Segmento 1).</p>
-
-**Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
-
-`[Redactar un párrafo describiendo el perfil del entrevistado, su experiencia navegando la Landing Page y el Frontend Web actualizado, cómo le fue en las tareas asignadas de la versión To-Be, qué mejoras valoró frente a la versión anterior y qué sugerencias comentó al cierre.]`
+Al inicio de la entrevista, Trevor indicó que su presupuesto máximo para una atención es de 100 dólares, y no tuvo dificultad para encontrar en la plataforma un psicólogo dentro de ese monto. Le pareció útil ver de antemano, en un formato familiar tipo calendario, qué días y horas tiene disponibles el psicólogo seleccionado. Durante la reserva se confundió y eligió un horario equivocado, y resaltó la facilidad con la que pudo cambiarlo antes de confirmar. Por último, expresó que la página le generó confianza por la información que muestra de los psicólogos disponibles para reservar una atención.
 
 ---
 
 ##### Segmento Objetivo #2: Trabajadores informales o con horarios flexibles
 
-###### Entrevista de Validación To-Be — Ariana Robles (Aplicación Móvil)
+###### Entrevista de Validación To-Be N.° 2 — Ariana Robles (Aplicación Móvil)
 
 *   **Nombres y Apellidos:** Ariana Robles
 *   **Sexo:** Femenino
@@ -7841,33 +7816,32 @@ El entrevistado indicó al inicio de esta entrevista que su presupuesto máximo 
 <p align="center">
   <img src="assets/cap8/entrevistaToBeMovil.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 2 (Ariana Robles)" width="700px" />
 </p>
-<p align="center"><b>Figura 8.3.4.3.</b> Captura de cuadro de video durante la validación To-Be de la Aplicación Móvil (Segmento 2 — Ariana Robles).</p>
+<p align="center"><b>Figura 8.3.4.2.2.</b> Captura de cuadro de video durante la validación To-Be de la Aplicación Móvil (Segmento 2 — Ariana Robles).</p>
 
 **Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
 
-Durante la sesión de validación *To-Be*, Ariana Robles (20 años, Santa Eulalia), trabajadora independiente con horarios variables, evaluó las mejoras implementadas en la aplicación móvil nativa de NeuroZen. Al comparar esta actualización con la versión probada anteriormente, destacó positivamente que ahora puede visualizar su nivel de estrés en la parte superior apenas abre la pantalla principal sin necesidad de desplazarse, lo que vuelve la información más clara y permite un recorrido mucho más rápido. Respecto a su rutina diaria sin horario fijo, señaló que utilizaría ZenBot y los ejercicios rápidos de respiración principalmente en las tardes, cuando se acumulan los pedidos o los clientes solicitan cambios de último minuto, así como por la noche antes de dormir para desconectarse del trabajo. Asimismo, confirmó que usaría la aplicación de manera constante durante sus pausas cortas porque no le quita tiempo, y valoró especialmente la vibración incorporada en los ejercicios de respiración guiada, ya que le permite cerrar los ojos para relajarse sin mirar la pantalla. Como recomendación para una futura versión, sugirió añadir recordatorios automáticos que la ayuden a desconectarse del trabajo al finalizar la noche.
+Durante la sesión de validación *To-Be*, Ariana Robles (20 años, Santa Eulalia), trabajadora independiente con horarios variables, evaluó las mejoras implementadas en la aplicación móvil nativa de NeuroZen. Al comparar esta actualización con la versión que probó en la validación As-Is (sección 6.3.2), destacó que ahora puede ver su nivel de estrés en la parte superior apenas abre la pantalla principal, sin desplazarse, lo que vuelve la información más clara y el recorrido mucho más rápido. Sobre su rutina sin horario fijo, señaló que usaría ZenBot y los ejercicios rápidos de respiración principalmente en las tardes, cuando se acumulan los pedidos o los clientes piden cambios de último minuto, y por la noche antes de dormir, para desconectarse del trabajo. Confirmó que usaría la aplicación de manera constante en sus pausas cortas, porque no le quita tiempo, y valoró especialmente la vibración incorporada en la respiración guiada, que le permite cerrar los ojos para relajarse sin mirar la pantalla. Como recomendación para una futura versión, sugirió añadir recordatorios automáticos que la ayuden a desconectarse del trabajo al terminar el día.
 
 ---
 
-###### Entrevista de Validación To-Be — [Nombres y Apellidos] (Landing Page + Aplicación Móvil)
+###### Entrevista de Validación To-Be N.° 3 — Jhunior Giussepe Taquiri Calderón (Landing Page + Aplicación Móvil)
 
-*   **Nombres y Apellidos:** `[Completar nombres y apellidos]`
-*   **Sexo:** `[Femenino / Masculino]`
-*   **Edad:** `[Edad]` años
-*   **Distrito de residencia:** `[Distrito]`
-*   **Ocupación / Sector:** `[Actividad independiente / horario flexible]`
-*   **Plataformas validadas:** Landing Page (Vista responsiva móvil) y Aplicación Móvil Nativa Android (NeuroZen — versión *To-Be*)
-*   **Duración / Timing en el video:** `[mm:ss]`
-*   **URL del video:** `[Insertar enlace público al video de validación To-Be]`
+*   **Nombres y Apellidos:** Jhunior Giussepe Taquiri Calderón
+*   **Sexo:** Masculino
+*   **Edad:** 23 años
+*   **Ocupación / Sector:** Estudiante de Ingeniería de Software con horarios flexibles, que combina distintas actividades durante el día
+*   **Guion aplicado:** A6 — Instalar la app, recuperar el acceso y pausa breve
+*   **Plataformas validadas:** Landing Page (Vista responsiva móvil) y Aplicación Móvil Nativa Android (NeuroZen v3.3.0 — versión *To-Be*)
+*   **URL del video:** [https://youtu.be/LZ70ylqjdhE](https://youtu.be/LZ70ylqjdhE)
 
 <p align="center">
-  <img src="assets/cap8/entrevistaToBeMovil2.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 2" width="700px" />
+  <img src="assets/cap8/entrevistaToBeMovil2.png" alt="Captura de video - Entrevista de Validación To-Be Segmento 2 (Jhunior Taquiri)" width="700px" />
 </p>
-<p align="center"><b>Figura 8.3.4.4.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Aplicación Móvil (Segmento 2).</p>
+<p align="center"><b>Figura 8.3.4.2.3.</b> Captura de cuadro de video durante la validación To-Be de Landing Page y Aplicación Móvil (Segmento 2 — Jhunior Taquiri).</p>
 
 **Resumen descriptivo de apreciaciones respecto a la versión To-Be:**
 
-`[Redactar un párrafo describiendo el perfil del entrevistado, su experiencia navegando la versión To-Be desde el celular, cómo le fue en las tareas asignadas, qué mejoras valoró frente a la versión anterior y qué sugerencias comentó al cierre.]`
+Jhunior, estudiante de Ingeniería de Software de 23 años con horarios flexibles, aceptó que la sesión se grabara con fines académicos y siguió el guion A6 desde su celular. En la **Tarea 1** entró a la Landing Page, encontró con facilidad el botón de descarga e instaló la aplicación sin inconvenientes. En la **Tarea 2** usó la opción de recuperar contraseña: ingresó su correo, abrió el mensaje que recibió, creó una nueva contraseña e inició sesión, y calificó el proceso como sencillo y rápido. En la **Tarea 3**, con solo tres minutos disponibles, eligió un ejercicio de respiración, activó la vibración para seguir las indicaciones y lo completó sin problemas, comentando que le pareció práctico. En la **Tarea 4**, al regresar al inicio, encontró su resumen de estrés visible, bien organizado y fácil de entender. En las preguntas de cierre indicó que dedicaría entre tres y cinco minutos a un ejercicio en sus pausas, porque es un tiempo que puede aprovechar sin afectar sus actividades, y que prefiere la guía por vibración porque le permite concentrarse sin mirar la pantalla. Afirmó que usaría NeuroZen entre una actividad y otra para reducir el estrés y continuar más tranquilo, y que la usaría con más frecuencia si tuviera más variedad de ejercicios cortos y recordatorios personalizados.
 
 ---
 
@@ -7875,30 +7849,260 @@ Durante la sesión de validación *To-Be*, Ariana Robles (20 años, Santa Eulali
 
 | Participante | Segmento | Edad | Plataformas Evaluadas | Tareas Evaluadas (To-Be) | Tasa de Éxito | Apreciaciones y Hallazgos Principales |
 | :--- | :--- | :---: | :--- | :--- | :---: | :--- |
-| `[Nombres y Apellidos]` | Segmento 1 (Formal / Jornada extensa) | `[Edad]` años | Landing Page + Frontend Web *To-Be* | `[Listar tareas validadas en Web]` | `[X %]` | `[Resumir mejoras confirmadas y observaciones del participante]` |
-| `[Nombres y Apellidos]` | Segmento 1 (Formal / Jornada extensa) | `[Edad]` años | Landing Page + Frontend Web *To-Be* | `[Listar tareas validadas en Web]` | `[X %]` | `[Resumir mejoras confirmadas y observaciones del participante]` |
+| **Trevor Hernandez** | Segmento 1 (Formal / Jornada extensa) | 23 años | Landing Page + Frontend Web *To-Be* | • Búsqueda de psicólogo según presupuesto<br>• Elección de fecha y hora en el calendario con disponibilidad<br>• Cambio del horario antes de confirmar la cita | 100 % | • Encontró sin dificultad un psicólogo dentro de su presupuesto.<br>• Valoró ver de antemano los días y horas disponibles en formato de calendario.<br>• Corrigió con facilidad un horario elegido por error.<br>• La información de los psicólogos le generó confianza. |
 | **Ariana Robles** | Segmento 2 (Flexible / Independiente) | 20 años | Aplicación Móvil Android *To-Be* | • Visualización del nivel de estrés en *Home*<br>• Uso rápido de ZenBot y respiración guiada<br>• Validación de mejoras frente a la versión *As-Is* | 100 % | • Valora ver el nivel de estrés en la parte superior sin desplazarse y un recorrido más rápido.<br>• Usaría ZenBot y respiración en las tardes (picos de pedidos) y en la noche antes de dormir.<br>• Destaca la vibración en respiración guiada para relajarse con los ojos cerrados; sugiere recordatorios nocturnos de desconexión. |
-| `[Nombres y Apellidos]` | Segmento 2 (Flexible / Independiente) | `[Edad]` años | Landing Page + App Móvil *To-Be* | `[Listar tareas validadas en Móvil]` | `[X %]` | `[Resumir mejoras confirmadas y observaciones del participante]` |
+| **Jhunior Giussepe Taquiri Calderón** | Segmento 2 (Flexible / Independiente) | 23 años | Landing Page + App Móvil *To-Be* | • Instalación de la app desde la Landing<br>• Recuperación de la contraseña<br>• Pausa breve con respiración guiada y vibración<br>• Revisión del resumen de estrés en el inicio | 100 % (4/4) | • Encontró el botón de descarga e instaló la app sin dificultad.<br>• La recuperación de contraseña le resultó sencilla y rápida.<br>• Prefiere la guía por vibración; dedicaría de 3 a 5 minutos por pausa.<br>• Sugiere más ejercicios cortos y recordatorios personalizados. |
 
-**Análisis general de las sesiones To-Be:** en la validación móvil con Ariana Robles (Segmento 2) se confirmó que las mejoras aplicadas en la jerarquía visual de la pantalla principal y la guía háptica en los ejercicios de respiración redujeron la fricción percibida en la versión *As-Is*, favoreciendo su uso en pausas breves. `[Completar esta síntesis integrando los resultados de las dos entrevistas del Segmento 1 y la segunda entrevista del Segmento 2 una vez registradas.]`
+**Análisis general de las sesiones To-Be:** los tres participantes completaron todas las tareas asignadas. En el Segmento 1, la validación con Trevor Hernandez confirmó que el calendario con disponibilidad y la posibilidad de cambiar el horario antes de confirmar resolvieron las fricciones de la reserva observadas en la versión *As-Is* (comparar precios y corregir la hora desde el resumen). En el Segmento 2, las validaciones con Ariana Robles y Jhunior Taquiri confirmaron que el resumen de estrés en la parte superior del inicio y la guía por vibración en la respiración redujeron la fricción percibida en la versión *As-Is* y favorecen su uso en pausas breves; además, Jhunior instaló la app desde la Landing y recuperó su contraseña sin dificultad. Ambos participantes del Segmento 2 coincidieron en usar las intervenciones rápidas en pausas cortas (de 3 a 5 minutos), en los momentos de mayor carga y para desconectarse por la noche, y ambos pidieron **recordatorios**. La validación tiene un alcance limitado, con una sola entrevista en el Segmento 1, por lo que sus conclusiones son cualitativas.
 
-## 8.4. Experiment Aftermath & Analysis
+---
 
-### 8.4.1. Analysis and Interpretation of Results
+### 8.4. Experiment Aftermath & Analysis
 
-### 8.4.2. Re-scored and Re-prioritized Question Backlog
+#### 8.4.1. Analysis and Interpretation of Results
 
-## 8.5. Continuous Learning
+En esta sección se analiza qué se puede concluir de cada experimento con la evidencia obtenida en el ciclo.
 
-### 8.5.1. Shareback Session Artifacts: Learning Workflow
+**Alcance de la evidencia.** Las condiciones experimentales de E1, E2 y E3 se implementaron y desplegaron en producción (sección 8.3.3). Sin embargo, en el tiempo del ciclo no fue posible ejecutar las pruebas A/B con la muestra calculada en la sección 8.2.5 (870 visitantes para E1 y 776 usuarios para E2 y E3): la plataforma recién lanzada no tuvo ese volumen de tráfico, y la etiqueta de Google Analytics se instaló solo en la Landing Page, por lo que los eventos de la Web App definidos en el plan de seguimiento (8.2.8) no se llegaron a registrar. Por eso, aplicando la decisión de escala 3 de la sección 8.2.5, **ningún experimento A/B permite rechazar H0**, y sus resultados se reportan como **no concluyentes**. La evidencia disponible es cualitativa y proviene de las entrevistas To-Be (8.3.4) y de las pruebas automatizadas del pipeline.
 
-## 8.6. To-Be Software Platform Pre-launch
+| Exp. | Hipótesis | Evidencia obtenida | Resultado | Decisión |
+| :---: | :--- | :--- | :---: | :--- |
+| E1 | Un único camino al registro aumenta la conversión de la Landing. | La nueva sección principal está en producción (8.3.3.2). Jhunior Taquiri encontró de inmediato el botón de descarga y completó la instalación desde la Landing. | No concluyente (sin muestra cuantitativa) | Mantener la nueva Landing, porque corrige los hallazgos 11 y 12 de la auditoría, que impedían entrar a la plataforma. Medir la conversión en el siguiente ciclo con la Landing ya instrumentada. |
+| E2 | Mostrar la disponibilidad y permitir editar desde el resumen aumenta las reservas completadas. | Trevor Hernandez valoró ver los días y horas disponibles en el calendario y corrigió con facilidad un horario elegido por error. La API rechaza los rangos inválidos (8.3.3.5). | No concluyente (sin muestra cuantitativa); evidencia cualitativa favorable | Mantener la nueva reserva, porque resuelve las observaciones As-Is y el hallazgo 3. Instrumentar los eventos de reserva en la Web App para medir MB-03. |
+| E3 | Un estado inicial con acceso directo al test aumenta la activación. | El registro lleva al test mediante el paso opcional (8.3.3.3), y la prueba automatizada `newUser_shouldSeeEmptyStateWithoutSampleData` verifica que un usuario nuevo no vea datos de ejemplo. Ninguna entrevista To-Be incluyó el primer uso. | No evaluado con usuarios | Mantener el cambio, porque elimina un riesgo ético (datos de salud que no pertenecen al usuario). Incluir el primer uso en las próximas entrevistas y medir MB-05. |
+| E4 | *(Exploratorio)* ¿Cuándo, con qué frecuencia y por qué usan ZenBot y los ejercicios rápidos los trabajadores flexibles? | Entrevistas con Ariana Robles y Jhunior Taquiri. | Respondido de forma cualitativa | Ver los patrones de abajo. Se formula la pregunta Q9 sobre recordatorios. |
 
-### 8.6.1. About-the-Product Intro Video
+**Patrones observados en E4 (Segmento 2, 2 participantes):**
 
-### 8.6.2. Resumen usando Gees Framework
+| Dimensión (5W + 1H) | Hallazgo | Participantes |
+| :--- | :--- | :---: |
+| **When** (cuándo) | En las tardes, cuando se acumulan pedidos o cambios de último minuto, y por la noche antes de dormir para desconectarse. | Ariana |
+| **How** (cuánto tiempo) | En pausas cortas: de 3 a 5 minutos, un tiempo que no afecta sus actividades. | Ariana y Jhunior |
+| **Why** (por qué) | Para reducir el estrés y continuar sus actividades más tranquilos. | Ariana y Jhunior |
+| **What** (qué prefieren) | La guía por vibración, porque permite seguir el ejercicio sin mirar la pantalla o con los ojos cerrados. | Ariana y Jhunior |
+| **What** (qué falta) | Recordatorios automáticos o personalizados, y más variedad de ejercicios cortos. | Ariana y Jhunior |
 
-### 8.6.3. Matriz de Evaluación Ética y de Impacto
+**Interpretación.** La evidencia cualitativa es consistente con las hipótesis de E1 y E2 y con la intención de E3, pero no permite estimar el tamaño del efecto ni descartar el azar. El equipo decidió mantener las tres condiciones experimentales porque cada una corrige un problema de usabilidad confirmado por usuarios o por la auditoría, y dejar su medición cuantitativa para el siguiente ciclo. En E4, el pedido de recordatorios coincidió en los dos participantes del Segmento 2, sin que se les preguntara por esa función, y es el principal aprendizaje para la propuesta diferencial de ese segmento.
+
+#### 8.4.2. Re-scored and Re-prioritized Question Backlog
+
+Con los resultados de 8.4.1, el Question Backlog se volvió a puntuar con los mismos cuatro criterios de la sección 8.1.4 (Confianza inversa, Riesgo, Impacto e Interés, de 1 a 5). Se aplicaron estas reglas:
+
+1. Una pregunta **no concluyente** se mantiene en el backlog con una Confianza inversa de 4 o 5, porque el equipo todavía no conoce la respuesta con datos.
+2. Una pregunta cuya mejora ya se implementó y fue validada positivamente por los participantes sale del backlog activo y pasa a **preguntas cerradas**.
+3. La pregunta exploratoria respondida se cierra y da origen a nuevas preguntas.
+4. El desempate sigue siendo por mayor Riesgo.
+
+**Pregunta nueva derivada del ciclo:**
+
+| ID | Tipo | Pregunta | Origen |
+| :---: | :--- | :--- | :--- |
+| Q9 | Belief-led | ¿Un recordatorio opcional de pausa, en la franja horaria que elija el usuario, aumenta la finalización semanal de ejercicios (MB-09) en el Segmento 2? | E4: los dos participantes del Segmento 2 pidieron recordatorios |
+
+**Question Backlog re-puntuado:**
+
+| Prioridad | ID | Pregunta (resumen) | Antes | Confianza | Riesgo | Impacto | Interés | Total | Cambio y motivo |
+| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| 1 | Q1 | Camino único al registro en la Landing | 18 | 4 | 5 | 5 | 4 | **18** | No concluyente: se mantiene. La Landing ya está instrumentada, por lo que se puede medir en el siguiente ciclo. |
+| 2 | Q2 | Disponibilidad visible y edición en la reserva | 17 | 4 | 5 | 5 | 3 | **17** | No concluyente, con evidencia cualitativa favorable (Trevor Hernandez). |
+| 3 | Q3 | Estado inicial con acceso al test | 16 | 5 | 4 | 4 | 4 | **17** | Sube la Confianza inversa: no se evaluó con usuarios. Queda detrás de Q2 por tener menor Riesgo. |
+| 4 | Q9 | Recordatorio de pausa en la franja elegida | — | 4 | 3 | 4 | 5 | **16** | Nueva. Pedida por los dos participantes del Segmento 2. |
+| 5 | Q8 | Interpretación de escalas de estrés distintas | 13 | 3 | 4 | 3 | 3 | **13** | Sin cambios; no se evaluó en este ciclo. |
+| 6 | Q5 | Filtro por tarifa en el directorio | 14 | 3 | 3 | 3 | 4 | **13** | Baja el Impacto: Trevor Hernandez encontró un psicólogo dentro de su presupuesto sin dificultad. Queda detrás de Q8 por tener menor Riesgo. |
+
+**Preguntas cerradas:**
+
+| ID | Pregunta | Resultado | Decisión |
+| :---: | :--- | :--- | :--- |
+| Q4 | Uso de ZenBot y ejercicios rápidos por trabajadores flexibles | Respondida de forma cualitativa (E4) | Se formuló Q9 |
+| Q6 | Guía háptica en la respiración | Implementada en la v3.3.0 y valorada por Ariana Robles y Jhunior Taquiri | Se adopta |
+| Q7 | Resumen de estrés al inicio en el móvil | Implementado y valorado por Ariana Robles y Jhunior Taquiri | Se adopta |
+
+**Selección para el siguiente ciclo:** se seleccionan **Q1** (adquisición, Landing) y **Q2** (conversión, Web App), que tratan etapas distintas del recorrido y pueden medirse en paralelo, y **Q9** (engagement, App Móvil), que afecta a otro producto y a otra medida principal. **Q3** empezará cuando termine Q1, porque ambas afectan la etapa de visitante a usuario activo.
+
+---
+
+### 8.5. Continuous Learning
+
+#### 8.5.1. Shareback Session Artifacts: Learning Workflow
+
+La sesión de *shareback* es la reunión en la que el equipo comparte lo aprendido en el ciclo de experimentación y decide qué hacer con ese aprendizaje. Su objetivo no es presentar "experimentos exitosos", sino convertir los resultados, incluidos los no concluyentes, en decisiones de producto y en nuevas preguntas.
+
+##### Datos de la sesión
+
+| Campo | Detalle |
+| :--- | :--- |
+| Fecha y hora | 29/11/2026, 19:20 (UTC-5) |
+| Modalidad | Videollamada en Discord, con pantalla compartida |
+| Facilitador | Castro Picón, Manuel Fernando Joao (Team Leader) |
+| Participantes | Los 5 integrantes del equipo |
+
+Durante la sesión, el equipo revisó en pantalla compartida las ejecuciones del pipeline de cada producto con las que se desplegó la versión To-Be, antes de pasar a la evidencia de los experimentos y a las decisiones.
+
+<p align="center">
+  <img src="assets/tb2/shareback-web.jpg" alt="Sesión de shareback revisando el pipeline del Frontend Web" width="850px" />
+</p>
+<p align="center"><b>Figura 8.5.1.1.</b> Sesión de shareback: revisión del pipeline del Frontend Web (ejecución #23, 249 pruebas aprobadas).</p>
+
+<p align="center">
+  <img src="assets/tb2/shareback-backend.jpg" alt="Sesión de shareback revisando el pipeline del backend" width="850px" />
+</p>
+<p align="center"><b>Figura 8.5.1.2.</b> Sesión de shareback: revisión del pipeline del backend (PR #22).</p>
+
+<p align="center">
+  <img src="assets/tb2/shareback-movil.jpg" alt="Sesión de shareback revisando el pipeline de la App Móvil" width="850px" />
+</p>
+<p align="center"><b>Figura 8.5.1.3.</b> Sesión de shareback: revisión del pipeline de la App Móvil (ejecución #15).</p>
+
+##### Agenda
+
+| Bloque | Contenido |
+| :---: | :--- |
+| 1 | Recordatorio de las preguntas, hipótesis y criterio de decisión definidos antes de ejecutar |
+| 2 | Revisión de los pipelines con los que se desplegó la versión To-Be |
+| 3 | Evidencia de E1, E2 y E3: implementación, pruebas automatizadas y entrevistas To-Be |
+| 4 | Hallazgos exploratorios de E4 en las entrevistas del Segmento 2 |
+| 5 | Decisiones, re-priorización del backlog y próximos pasos |
+
+##### Learning Workflow
+
+El aprendizaje sigue un flujo de cinco pasos, que va de la evidencia a las acciones y vuelve a alimentar el backlog de preguntas:
+
+```mermaid
+flowchart LR
+    A[1. Evidencia<br/>Entrevistas, pruebas y despliegues] --> B[2. Observaciones<br/>¿Qué pasó?]
+    B --> C[3. Insights<br/>¿Por qué pasó?]
+    C --> D[4. Decisiones<br/>Adoptar, descartar o iterar]
+    D --> E[5. Acciones<br/>Backlog de producto y de preguntas]
+    E -->|Nuevas preguntas| F[Question Backlog<br/>8.4.2]
+    F -->|Siguiente ciclo| A
+```
+
+| Paso | Pregunta guía | Artefacto |
+| :--- | :--- | :--- |
+| 1. Evidencia | ¿Qué información tenemos? | Entrevistas To-Be (8.3.4), evidencias de implementación y pipelines (8.3.3) |
+| 2. Observaciones | ¿Qué ocurrió, sin interpretar? | Tabla resumen de las entrevistas y tabla de 8.4.1 |
+| 3. Insights | ¿Qué explica lo observado? ¿Qué creíamos que no se cumplió? | Learning Cards |
+| 4. Decisiones | ¿Adoptamos, descartamos o iteramos? | Columna "Decisión" de 8.4.1 |
+| 5. Acciones | ¿Qué cambia en el producto y qué preguntamos ahora? | Question Backlog re-puntuado (8.4.2) |
+
+##### Learning Cards
+
+Se usa una tarjeta por experimento. Formato: *Creíamos que… / Observamos que… / Aprendimos que… / Por lo tanto, haremos…*
+
+| Campo | E1 | E2 | E3 | E4 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Creíamos que** | Un único camino al registro aumentaría la conversión de la Landing. | Ver la disponibilidad y editar desde el resumen reduciría el abandono de la reserva. | Un estado inicial con acceso al test aumentaría la activación. | *(Exploratorio)* No teníamos una creencia sobre cuándo y por qué el Segmento 2 usa ZenBot. |
+| **Observamos que** | El participante que usó la Landing encontró la descarga de inmediato, pero no hubo tráfico suficiente para medir la conversión. | El participante del Segmento 1 entendió la disponibilidad en el calendario y corrigió un horario erróneo sin dificultad. | El cambio está implementado y probado, pero ninguna entrevista incluyó el primer uso. | Los dos participantes usarían los ejercicios en pausas de 3 a 5 minutos, prefieren la vibración y pidieron recordatorios. |
+| **Aprendimos que** | Un camino claro elimina dudas sobre el destino de los botones, pero sin datos no sabemos cuánto mejora la conversión. | La reserva dejó de ser una fuente de fricción en la experiencia del usuario. | Lo que no se incluye en las entrevistas no se puede validar con usuarios. | Los recordatorios son una necesidad del Segmento 2 que no estaba en el backlog. |
+| **Por lo tanto, haremos** | Medir la conversión con la Landing ya instrumentada (Q1). | Instrumentar los eventos de reserva y medir MB-03 (Q2). | Incluir el primer uso en las próximas entrevistas y medir MB-05 (Q3). | Probar recordatorios de pausa (Q9). |
+| **Nivel de confianza** | Bajo | Medio | Bajo | Medio |
+
+##### Aprendizajes sobre el proceso (retrospectiva del ciclo de experimentación)
+
+| Qué funcionó | Qué no funcionó | Qué cambiaremos |
+| :--- | :--- | :--- |
+| Desplegar las mejoras con el pipeline de cada producto permitió publicarlas con pruebas automatizadas en verde. | La analítica se instaló al final del ciclo y solo en la Landing, por lo que no se pudo medir ningún experimento A/B. | Instrumentar la analítica de la Landing, la Web App y la App Móvil antes de lanzar las variantes. |
+| Repetir la entrevista con una participante de la validación As-Is permitió comparar el antes y el después. | Se realizaron pocas entrevistas To-Be, y solo una del Segmento 1. | Planificar las entrevistas desde el inicio del sprint para alcanzar de 3 a 5 por segmento. |
+| Los guiones con una tarea por cada mejora hicieron que cada entrevista validara correcciones concretas. | El primer uso (E3) quedó fuera de las tareas de las entrevistas realizadas. | Revisar que cada experimento tenga al menos una tarea en las entrevistas. |
+
+##### Cómo se comparte el aprendizaje después de la sesión
+
+- Las Learning Cards y las decisiones se registran en este informe, en el repositorio del proyecto.
+- Las acciones se convierten en preguntas del Question Backlog re-puntuado (8.4.2) y, cuando se seleccionen, en User Stories del Product Backlog.
+
+---
+
+### 8.6. To-Be Software Platform Pre-launch
+
+#### 8.6.1. About-the-Product Intro Video
+
+El video About-the-Product presenta la versión To-Be de NeuroZen a los visitantes de la Landing Page y a los usuarios de las aplicaciones. Tiene un enfoque promocional: resume el modelo de negocio, las funciones principales y sus beneficios, muestra escenas reales de uso de la Landing, la Web App y la App Móvil, e incluye opiniones de participantes de cada segmento objetivo tomadas de las entrevistas de validación. El tono es cálido, calmado y cercano, coherente con la guía de estilo de NeuroZen (sección 4.1): frases cortas, sin tecnicismos y sin prometer resultados clínicos.
+
+**Pauta del video (1 a 3 minutos):**
+
+| Tiempo | Escena | Contenido / Narración |
+| :---: | :--- | :--- |
+| 00:00 – 00:08 | Pantalla de inicio con logo y animación de marca | Música suave. Texto: "NeuroZen. Tu bienestar también es parte del trabajo." |
+| 00:08 – 00:25 | Problema | *"¿Jornadas que no terminan? ¿Clientes a toda hora? El estrés laboral se acumula sin que lo notemos."* Escenas de un trabajador de oficina y de una trabajadora independiente. |
+| 00:25 – 00:45 | Landing Page | Recorrido por la propuesta de valor, el botón "Comenzar gratis" y la descarga de la app Android. |
+| 00:45 – 01:10 | Web App | Test PSS-10 y su resultado. Reserva de una cita con un psicólogo, mostrando los días disponibles en el calendario. |
+| 01:10 – 01:35 | App Móvil | Resumen de estrés en el inicio, ZenBot y respiración guiada con vibración. *"Una pausa de tres minutos, cuando la necesites."* |
+| 01:35 – 01:55 | Opiniones de usuarios | Fragmentos de las entrevistas To-Be, con autorización: Trevor Hernandez (Segmento 1) sobre la facilidad para reservar y cambiar el horario, y Ariana Robles o Jhunior Taquiri (Segmento 2) sobre la respiración guiada con vibración. |
+| 01:55 – 02:15 | Modelo de negocio | Planes: gratuito, premium y corporativo. *"Para ti o para todo tu equipo."* |
+| 02:15 – 02:30 | Cierre | Logo, URL de la Landing y aviso: *"NeuroZen no reemplaza la atención de un profesional de salud mental."* |
+
+#### 8.6.2. Resumen usando Gees Framework
+
+El resumen se organiza en cuatro niveles, de lo más estable a lo más cambiante: **Goals** (qué resultados buscamos), **Ideas** (posibles formas de lograrlos), **Step-projects** (pasos pequeños para probar las ideas con evidencia) y **Tasks** (el trabajo concreto). Así se resume la versión To-Be de NeuroZen.
+
+##### Goals (Objetivos)
+
+| Tipo | Objetivo | Métrica |
+| :--- | :--- | :--- |
+| **North Star Metric** | Que los trabajadores gestionen su estrés de forma continua | Usuarios que completan al menos una acción de bienestar (test, desencadenante o ejercicio) en la semana |
+| Objetivo de negocio | Adquisición: convertir visitantes en usuarios registrados | MB-01 Conversión Landing → registro (meta ≥ 10 %) |
+| Objetivo de negocio | Activación: que el usuario conozca su nivel real de estrés desde el primer uso | MB-05 Tasa de activación (meta ≥ 50 %) |
+| Objetivo de negocio | Conversión de servicio: que quien busca ayuda concrete una cita | MB-03 Tasa de reservas completadas (meta ≥ 60 %) |
+| Objetivo de negocio | Engagement del Segmento 2 | MB-08 Derivación ZenBot → ejercicio (meta ≥ 40 %) |
+| Objetivo de usuario | Reconocer el estrés a tiempo y actuar sin perder tiempo de trabajo | MB-09 Finalización de ejercicios (meta ≥ 70 %) |
+
+##### Ideas (priorizadas con ICE)
+
+Cada idea se puntúa de 1 a 10 en **Impacto**, **Confianza** (cuánta evidencia la respalda) y **Facilidad**. ICE = Impacto × Confianza × Facilidad. La Confianza se basa en la evidencia de validación, auditoría y experimentos, no en opiniones: 4 a 5 cuando hay evidencia cualitativa favorable pero no cuantitativa, y 1 a 3 cuando solo hay uno o ningún indicio.
+
+| Idea | Objetivo | Impacto | Confianza | Facilidad | ICE | Estado | Evidencia que respalda la Confianza |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
+| Camino único al registro en la Landing | Adquisición | 8 | 4 | 8 | 256 | Implementada | Auditoría (hallazgos 11 y 12) y una entrevista To-Be; E1 no concluyente |
+| Disponibilidad visible y edición en la reserva | Conversión | 8 | 5 | 6 | 240 | Implementada | Validación As-Is, auditoría (hallazgo 3) y entrevista To-Be favorable; E2 no concluyente |
+| Guía háptica en la respiración | Usuario / inclusión | 5 | 5 | 7 | 175 | Implementada (v3.3.0) | Observación As-Is y valoración positiva de dos participantes To-Be |
+| Estado inicial con acceso al test | Activación | 7 | 3 | 8 | 168 | Implementada | Auditoría (hallazgo 2) y prueba automatizada; sin validación con usuarios |
+| Recordatorio de pausa en la franja elegida | Engagement | 7 | 4 | 6 | 168 | Propuesta (Q9) | Pedida por los dos participantes del Segmento 2 |
+| Filtro por tarifa en el directorio | Conversión | 6 | 2 | 7 | 84 | En backlog (Q5) | Una observación As-Is; en To-Be el participante encontró su presupuesto sin dificultad |
+| Análisis biométrico por cámara | Usuario | 8 | 1 | 2 | 16 | Sin iniciar | Solo supuesto inicial (Lean UX); sin evidencia |
+
+##### Step-projects (Pasos de validación)
+
+| Step-project | Idea que prueba | Tipo | Estado |
+| :--- | :--- | :--- | :--- |
+| E1 — Prueba A/B de la sección principal | Camino único al registro | Experimento A/B | Condición experimental desplegada; no concluyente por falta de muestra |
+| E2 — Prueba A/B del asistente de reserva | Disponibilidad visible | Experimento A/B | Condición experimental desplegada; no concluyente, con evidencia cualitativa favorable |
+| E3 — Prueba A/B del estado inicial | Estado inicial con acceso al test | Experimento A/B | Condición experimental desplegada y probada; sin validación con usuarios |
+| E4 — Entrevistas exploratorias | Entender el uso de ZenBot y los ejercicios | Estudio exploratorio | Realizado con 2 participantes del Segmento 2 |
+| Entrevistas To-Be (8.3.4) | Mejoras de la versión To-Be | Validación cualitativa | 3 entrevistas realizadas |
+| Siguiente ciclo: Q9 | Recordatorio de pausa | Experimento A/B | Propuesto |
+
+##### Tasks (Tareas)
+
+Las tareas son los work-items del To-Be Sprint Backlog (sección 8.3.3.1), T-TB-01 a T-TB-13.
+
+##### Resumen en una tabla
+
+| Goals | Ideas | Step-projects | Tasks |
+| :--- | :--- | :--- | :--- |
+| Adquisición (MB-01) | Camino único al registro y descarga de la app | E1 | T-TB-01 a T-TB-04 |
+| Conversión de servicio (MB-03) | Disponibilidad visible y edición de fecha y hora | E2 | T-TB-05 a T-TB-08 |
+| Activación (MB-05) | Paso opcional que lleva al test y registro más claro | E3 | T-TB-09 a T-TB-11 |
+| Engagement del Segmento 2 (MB-08 y MB-09) | Guía háptica y sonora; recordatorios | E4 → Q9 | T-TB-12 y T-TB-13 |
+
+
+#### 8.6.3. Matriz de Evaluación Ética y de Impacto
+
+La matriz permite demostrar que el equipo reconoce sus responsabilidades éticas y profesionales y emite juicios informados sobre el impacto de NeuroZen, en lugar de limitarse a cumplir con lo solicitado sin cuestionar sus efectos. Se aplican las siete dimensiones del Anexo F del enunciado, los principios del Código de Ética de Ingeniería de Software de ACM/IEEE y del Colegio de Ingenieros del Perú (CIP), y la Ley N.° 29733 de Protección de Datos Personales. En la última columna se distingue lo que ya está **implementado** en la versión To-Be de las **acciones planificadas** para las siguientes versiones.
+
+| Dimensión / Criterio a evaluar | Identificación de riesgos e impactos (positivos y negativos) | Evaluación del impacto (¿a quién afecta y cuál es la magnitud?) | Estrategias de mitigación y acciones de diseño |
+| :--- | :--- | :--- | :--- |
+| **1. Salud pública y seguridad** | **Negativo:** un usuario en crisis podría confiar en ZenBot en lugar de buscar ayuda urgente. El resultado del test PSS-10 podría interpretarse como un diagnóstico clínico. En la versión As-Is, el panel de Inicio mostraba datos de estrés de ejemplo que un usuario nuevo podía tomar como propios.<br>**Positivo:** facilita detectar el estrés de forma temprana y acerca a los usuarios a psicólogos verificados. | **Afectados:** usuarios de ambos segmentos, en especial quienes atraviesan estrés alto o una crisis emocional. **Magnitud:** alta, porque se trata de salud mental. | **Implementado:** ZenBot cuenta con detección de crisis, que no se modificó ni se incluyó en ningún experimento. El resultado del test indica que se basa en la escala PSS-10, que es una orientación y que no reemplaza un diagnóstico profesional. Un usuario nuevo no ve datos de ejemplo en el panel de Inicio (verificado con una prueba automatizada) y el registro lo lleva directamente al test. El directorio muestra psicólogos verificados.<br>**Planificado:** cada experimento A/B tendrá una medida de salvaguarda y se detendrá si esa medida empeora de forma sostenida. |
+| **2. Inclusión y accesibilidad** | **Negativo:** en la versión As-Is, la respiración guiada solo daba indicaciones visuales, lo que excluía a personas con discapacidad visual o a quien quiere cerrar los ojos. Algunos textos y etiquetas tenían bajo contraste (auditoría, hallazgos 7, 16 y 17). Los planes pagados pueden ser inaccesibles para trabajadores informales de bajos ingresos.<br>**Positivo:** el plan gratuito y la versión web permiten usar NeuroZen sin un smartphone de gama alta. | **Afectados:** personas con discapacidad visual o baja visión, trabajadores de mayor edad y trabajadores informales con menos recursos. **Magnitud:** media. | **Implementado:** guía de respiración "sin mirar la pantalla", con vibración y sonido en cada fase (App Móvil v3.3.0), valorada por los dos participantes del Segmento 2 en las entrevistas To-Be. Landing Page en español (es_419) e inglés (en_US). Requisitos de la contraseña visibles en el registro. Plan gratuito.<br>**Planificado:** completar la compatibilidad con TalkBack y verificar un contraste mínimo de 4,5:1 en todos los textos (WCAG 2.1 AA). |
+| **3. Impacto social y cultural** | **Negativo:** una empresa con plan corporativo podría presionar a sus trabajadores para usar la app o intentar ver sus datos de estrés, lo que generaría estigma o represalias. La medición constante del estrés podría generar ansiedad en algunos usuarios.<br>**Positivo:** normaliza hablar de salud mental en el trabajo y reduce el estigma de pedir ayuda profesional. | **Afectados:** trabajadores de empresas con plan corporativo y la cultura laboral peruana, donde la salud mental aún se estigmatiza. **Magnitud:** media. | **Implementado:** el registro pide aceptar los Términos y Condiciones y la Política de Privacidad, y el paso de personalización es opcional.<br>**Planificado:** en el plan corporativo, la empresa solo recibirá indicadores agregados y anónimos, nunca datos individuales, y el uso será voluntario. Los recordatorios que pidieron los usuarios (pregunta Q9) serán opcionales y configurables, para que no se conviertan en una presión adicional. |
+| **4. Impacto económico** | **Negativo:** si se optimiza solo la conversión, se podría empujar a los usuarios a planes pagados que no necesitan. Las comisiones por cita podrían reducir los ingresos de psicólogos independientes. Mostrar precios en monedas distintas genera desconfianza.<br>**Positivo:** la detección temprana del estrés puede reducir el ausentismo y la rotación en las empresas, y los psicólogos acceden a nuevos pacientes. | **Afectados:** usuarios con menos recursos, psicólogos independientes y empresas clientes. **Magnitud:** media. | **Implementado:** las métricas de los experimentos miden el acceso a la atención (reservas completadas y activación), no solo los ingresos. Se evitan patrones oscuros: el paso opcional del registro está rotulado como tal y tiene la opción "Omitir". En la entrevista To-Be, el participante del Segmento 1 encontró sin dificultad un psicólogo dentro de su presupuesto.<br>**Planificado:** mostrar los precios en soles en todas las plataformas (hallazgo 13, pendiente) e informar con transparencia la comisión al psicólogo. |
+| **5. Impacto ambiental (antrópico)** | **Negativo:** el despliegue continuo, las pruebas automáticas, los servidores en la nube y la analítica consumen energía en centros de datos.<br>**Positivo:** las sesiones con psicólogos por videollamada evitan traslados en una ciudad con alto tráfico como Lima. | **Afectados:** el ambiente, por la huella de carbono de la infraestructura en la nube. **Magnitud:** baja. | **Implementado:** despliegue en servicios gestionados (Render, Vercel y Netlify) en lugar de servidores propios encendidos todo el tiempo. Caché de Gradle en el pipeline de la App Móvil para reducir el tiempo de compilación.<br>**Planificado:** registrar solo los eventos necesarios para cada experimento y durante el tiempo justo (principio de la sección 8.2.3). |
+| **6. Enfoque global** | **Negativo:** parte de la información se procesa en servicios de terceros fuera del Perú (Google Analytics y proveedores en la nube), sujetos a otras legislaciones. Las técnicas de manejo del estrés y ZenBot podrían no considerar diferencias culturales.<br>**Positivo:** la Landing en dos idiomas facilita llevar NeuroZen a otros países de Latinoamérica. | **Afectados:** la privacidad de todos los usuarios y los futuros usuarios de otros países. **Magnitud:** alta. | **Implementado:** los datos de salud (test, desencadenantes y citas) se guardan en la base de datos propia; Google Analytics solo está instalado en la Landing Page, que no recoge datos de salud. La comunicación con la API usa HTTPS y los endpoints requieren autenticación. En las evidencias de este informe se ocultaron el DNI, el correo y los tokens de sesión.<br>**Planificado:** cumplir la Ley N.° 29733 y las buenas prácticas del RGPD en toda nueva recolección de datos (consentimiento explícito y finalidad clara) y revisar los contenidos con un psicólogo antes de habilitar otro país. |
+| **7. Revelación de peligros y responsabilidad** | **Riesgo:** una vulnerabilidad en la API podría exponer los resultados de test o los desencadenantes de un usuario, o el endpoint de citas podría revelar la identidad de los pacientes de un psicólogo. También es un riesgo ocultar resultados de experimentos que no favorecen al equipo. | **Afectados:** la seguridad y la privacidad de toda la base de usuarios y de los psicólogos. **Magnitud:** muy alta. | **Implementado:** el análisis estático con SonarQube forma parte de los pipelines (secciones 6.2.1.2 y Capítulo VII), y las pruebas automatizadas deben pasar antes de cada despliegue (346 en el backend y 249 en el Frontend Web). En este informe se reportan todos los resultados de los experimentos, incluidos los no concluyentes, y los hallazgos que siguen pendientes.<br>**Compromiso:** como indica el Código de Ética de ACM/IEEE (principio 1.04), ante una filtración el equipo notificará a los usuarios afectados y a la Autoridad Nacional de Protección de Datos Personales, y suspenderá la funcionalidad comprometida hasta corregirla. |
+
+**Conclusión de la matriz:** el principal riesgo ético de NeuroZen no es técnico, sino de **confianza**: los usuarios comparten información sobre su salud mental, y cualquier error, filtración o manipulación afecta directamente su bienestar. Por eso, las decisiones de diseño priorizan la seguridad del usuario por encima de las métricas de negocio: la detección de crisis nunca se experimenta, los datos de salud no salen de la base de datos propia y se reportan con honestidad tanto los avances como los pendientes.
+
+
 
 <div style="page-break-after: always;"></div>
 
