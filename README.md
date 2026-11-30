@@ -7045,13 +7045,189 @@ etiqueta vX.Y.Z ──► [CD - Production Mobile]  pruebas → APK firmado → 
 
 ## 7.4. Continuous Monitoring
 
+El monitoreo continuo (*Continuous Monitoring*) permite supervisar de forma permanente la disponibilidad, el rendimiento, la seguridad y la estabilidad operativa de todos los productos desplegados de **NeuroZen** (Landing Page, Frontend Web Application, RESTful API y Aplicación Móvil Android). Esta práctica cierra el ciclo de DevOps al verificar en tiempo real el cumplimiento del Acuerdo de Nivel de Servicio (SLA) del **99,9 % de disponibilidad mensual** definido en la sección 5.2.4, detectar anomalías antes de que afecten a los trabajadores o especialistas y retroalimentar al equipo de desarrollo ante cualquier degradación del sistema.
+
+---
+
 ### 7.4.1. Tools and Practices
+
+Para cubrir los cuatro frentes tecnológicos de **NeuroZen** sin incrementar el costo operativo de la infraestructura, se seleccionó un conjunto integrado de herramientas de observabilidad, registro de eventos y verificación sintética:
+
+| Herramienta | Componente cubierto | Uso en NeuroZen |
+| :--- | :--- | :--- |
+| **GitHub Actions (Scheduled Workflows)** | Backend API, Frontend Web y Landing Page | Ejecución periódica automatizada (*cron*) de comprobaciones sintéticas HTTP sobre el endpoint `/health` del backend y las URLs públicas de producción. |
+| **Render Metrics & Logs** | Backend API (ASP.NET Core 9 + MySQL 8) | Supervisión del consumo de CPU y memoria del contenedor Docker, registros estructurados de solicitudes HTTP, excepciones no controladas y tiempos de arranque del servicio. |
+| **Vercel Analytics & Runtime Logs** | Frontend Web Application (Vue 3 + Vite) | Monitoreo de disponibilidad de despliegues en producción, tiempos de carga de la aplicación web (Core Web Vitals) y registro de errores en funciones del servidor. |
+| **Netlify Deploy & Edge Logs** | Landing Page (Astro + TypeScript) | Verificación de estado de publicación de la Landing Page, tiempos de respuesta del contenido estático y errores de enrutamiento (códigos `4xx`/`5xx`). |
+| **Android Vitals / Logcat & ErrorMapper** | Aplicación Móvil Android (Kotlin + Jetpack Compose) | Seguimiento de cierres inesperados (*crashes*), tiempos de espera de red (*timeouts*) y clasificación estructurada de errores HTTP (`401`, `403`, `404`, `503`) consumidos mediante Retrofit. |
+| **SonarQube Cloud** | Backend, Frontend Web y Móvil | Monitoreo continuo de deriva de calidad (*quality drift*), cobertura de pruebas, deuda técnica y nuevos hallazgos de seguridad en cada integración hacia `main`. |
+| **GitHub Issues & Webhooks (Discord / Correo)** | Todo el ecosistema NeuroZen | Canalización automática de alertas de disponibilidad, fallos de pipeline y degradación de servicio hacia los responsables de cada módulo. |
+
+**Prácticas aplicadas:**
+
+* **Monitoreo integral de los cuatro frentes:** se supervisan simultáneamente la disponibilidad externa (*black-box monitoring* mediante peticiones HTTPS) y la salud interna de cada despliegue (*white-box monitoring* mediante logs y métricas de contenedor).
+* **Verificación continua del endpoint `/health`:** se reutiliza y extiende la sonda de salud implementada en la sección 7.3.2 para comprobar que la RESTful API y su conexión con la base de datos responden con código `200 OK` de forma sostenida.
+* **Privacidad y seguridad en los registros (Ley N.° 29733 y PCI DSS):** los logs de monitoreo registran códigos de estado, rutas, latencias y trazas técnicas, excluyendo explícitamente contraseñas, tokens JWT, respuestas clínicas del test PSS-10, descripciones personales de desencadenantes y datos completos de tarjetas.
+* **Trazabilidad entre despliegues y métricas:** cada incidente detectado en producción se vincula con el identificador de *commit* y el *tag* semántico (`v1.0.0`, `v2.2.0`, etc.) desplegado por los pipelines de Continuous Deployment, facilitando el diagnóstico y el *rollback* inmediato.
+* **Revisión preventiva de seguridad:** se auditan de manera continua los picos de respuestas `401 Unauthorized`, `403 Forbidden` y `429 Too Many Requests` generados por el límite de intentos de inicio de sesión, permitiendo identificar posibles intentos de fuerza bruta o acceso indebido.
+
+---
 
 ### 7.4.2. Monitoring Pipeline Components
 
+El pipeline de monitoreo continuo está organizado en capas que recolectan telemetría técnica tanto durante el ciclo de despliegue como en la operación diaria en producción.
+
+#### Matriz de componentes y métricas monitoreadas
+
+| Componente | Recurso / Endpoint supervisado | Métricas e indicadores recolectados | Frecuencia / Disparador |
+| :--- | :--- | :--- | :--- |
+| **Backend RESTful API (Render)** | `https://neurozen-backend-mobile.onrender.com/health` y `/swagger/index.html` | Código de estado HTTP (`200 OK`), latencia de respuesta (ms), tasa de errores `5xx`, tasa de bloqueos `429` (límite de intentos), uso de CPU y memoria del contenedor Docker. | Cada 15 minutos (*cron*) y tras cada despliegue en `main`. |
+| **Frontend Web (Vercel)** | `https://neurozen-web-frontend.vercel.app` | Disponibilidad HTTPS (`200 OK`), tiempo de respuesta inicial (TTFB), estado del último *build* de producción y errores de ejecución en consola/red. | Cada 15 minutos (*cron*) y en cada publicación automática. |
+| **Landing Page (Netlify)** | `https://neurozen-landing.netlify.app/` | Disponibilidad de la página principal y rutas de idiomas (`en`/`es`), latencia de entrega estática y vigencia del certificado TLS/SSL. | Cada 15 minutos (*cron*) y tras cada actualización en `main`. |
+| **Aplicación Móvil (Android)** | Paquete `com.example.neurozen_front` (GitHub Releases / Appetize) | Tasa de sesiones sin cierres inesperados (*crash-free rate*), errores de red o *timeout* capturados por `ErrorMapper`, integridad de caché local en Room y disponibilidad de los endpoints consumidos por Retrofit. | Continuo durante sesiones de uso y en ejecuciones de pruebas `smoke`. |
+| **Calidad y Seguridad Continua** | Pipelines CI/CD y organización en SonarQube Cloud | Estado de los *Quality Gates*, porcentaje de cobertura de pruebas, número de *bugs*, vulnerabilidades y *Security Hotspots* en los tres repositorios. | En cada *push* y *Pull Request* hacia `develop` y `main`. |
+
+#### Componente automatizado de verificación sintética (`.github/workflows/continuous-monitoring.yml`)
+
+Para complementar los paneles nativos de Render, Vercel y Netlify, el equipo definió un flujo de monitoreo sintético programado en GitHub Actions que evalúa periódicamente la salud y el tiempo de respuesta de los servicios públicos de producción:
+
+```yaml
+name: Continuous Monitoring - Health & Latency Check
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # Ejecución automática cada 15 minutos
+  workflow_dispatch:       # Permite ejecución manual para verificación bajo demanda
+
+jobs:
+  monitor-production:
+    name: Monitor NeuroZen Production Services
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Backend API Health and Latency
+        id: backend_check
+        run: |
+          RESPONSE=\$(curl -s -o /dev/null -w "%{http_code} %{time_total}" \
+            --max-time 15 "[https://neurozen-backend-mobile.onrender.com/health](https://neurozen-backend-mobile.onrender.com/health)")
+          STATUS=$(echo "$RESPONSE" | awk '{print \$1}')
+          LATENCY=$(echo "$RESPONSE" | awk '{print \$2}')
+          echo "status=$STATUS" >> $GITHUB_OUTPUT
+          echo "latency=$LATENCY" >> $GITHUB_OUTPUT
+          if [ "\$STATUS" -ne 200 ]; then
+            echo "::error::Backend health check failed with HTTP \$STATUS"
+            exit 1
+          fi
+
+      - name: Check Frontend Web Availability
+        id: frontend_check
+        run: |
+          STATUS=\$(curl -s -o /dev/null -w "%{http_code}" \
+            --max-time 15 "[https://neurozen-web-frontend.vercel.app](https://neurozen-web-frontend.vercel.app)")
+          echo "status=$STATUS" >> $GITHUB_OUTPUT
+          if [ "\$STATUS" -ne 200 ]; then
+            echo "::error::Frontend Web unavailable (HTTP \$STATUS)"
+            exit 1
+          fi
+
+      - name: Check Landing Page Availability
+        id: landing_check
+        run: |
+          STATUS=\$(curl -s -o /dev/null -w "%{http_code}" \
+            --max-time 15 "[https://neurozen-landing.netlify.app/](https://neurozen-landing.netlify.app/)")
+          echo "status=$STATUS" >> $GITHUB_OUTPUT
+          if [ "\$STATUS" -ne 200 ]; then
+            echo "::error::Landing Page unavailable (HTTP \$STATUS)"
+            exit 1
+          fi
+```
+
+---
+
 ### 7.4.3. Alerting Pipeline Components
 
+El componente de alertas (*Alerting Pipeline*) evalúa los indicadores recolectados en la sección 7.4.2 frente a umbrales predefinidos, diferenciando entre degradaciones temporales y fallos críticos que requieren intervención inmediata.
+
+#### Niveles de severidad definidos
+
+* **P1 — Crítica:** caída total de un servicio esencial en producción (API de autenticación, reserva de citas o acceso al Frontend Web) o falla de seguridad activa. Requiere atención inmediata y evaluación de *rollback*.
+* **P2 — Alta:** degradación severa de rendimiento (latencia sostenida elevada), tasa inusual de errores `5xx` o bloqueo del pipeline de despliegue tras una integración en `main`.
+* **P3 — Media:** advertencias de calidad o seguridad en SonarQube Cloud, fallos en entorno de *staging* o indisponibilidad temporal de la Landing Page sin afectar a usuarios autenticados.
+* **P4 — Baja:** advertencias informativas de mantenimiento (obsolescencia de dependencias, entradas obsoletas en `lint-baseline.xml` o cercanía a límites de cuota gratuita en la nube).
+
+#### Reglas y umbrales de disparo de alertas
+
+| ID Alerta | Componente | Condición evaluada | Umbral / Ventana de evaluación | Severidad | Acción automática en el pipeline |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| **ALT-01** | Backend RESTful API | Respuesta distinta de `200 OK` o *timeout* en `/health` | 2 comprobaciones fallidas consecutivas (30 min) o fallo inmediato post-despliegue | **P1** | Marcar job en rojo, abrir incidente automático y disparar notificación inmediata. |
+| **ALT-02** | Backend RESTful API | Incremento de errores internos del servidor (`5xx`) | Tasa de errores `5xx` > 2 % en una ventana de 5 minutos en logs de Render | **P1** | Registrar traza del error en logs y notificar al responsable de Backend. |
+| **ALT-03** | Backend RESTful API | Degradación de tiempo de respuesta | Latencia promedio > 2 000 ms (excluyendo reactivación inicial de instancia) durante 2 ciclos | **P2** | Emitir alerta de rendimiento para revisión de consultas MySQL y contenedor. |
+| **ALT-04** | Backend Security (IAM) | Picos de respuestas `429 Too Many Requests` o `401 Unauthorized` | > 30 bloqueos por *rate limit* en 10 minutos sobre `/api/v1/authentication/sign-in` | **P2** | Registrar alerta de seguridad para auditar posible ataque de fuerza bruta. |
+| **ALT-05** | Frontend Web / Landing | Servicio inaccesible o fallo en compilación de producción | Código HTTP distinto de `200` o *build* fallido en Vercel / Netlify | **P1 / P3** | Bloquear publicación defectuosa (manteniendo la última versión estable activa) y alertar. |
+| **ALT-06** | Aplicación Móvil | Fallo en pruebas `smoke` o incremento de cierres inesperados | Fallo en `RoomIntegrationTest` / `ComposeUiTest` o *crash-free rate* < 98 % | **P2** | Detener jobs `build-release` y `distribute` impidiendo publicar el APK en GitHub Releases. |
+| **ALT-07** | Calidad Estática | Incumplimiento del *Quality Gate* (*Sonar way*) | Cobertura en código nuevo < 80 %, nuevos *bugs* o calificación Security < A | **P3** | Bloquear el *merge* del Pull Request mediante el *ruleset* `protect-main`. |
+
+Para evitar la fatiga de alertas (*alert fatigue*), el pipeline aplica una política de **confirmación y deduplicación**: las alertas sintéticas requieren validación ante reintentos antes de escalar a **P1**, y no se abren múltiples incidencias duplicadas mientras exista un *issue* abierto etiquetado con `incident/active` para el mismo componente.
+
+---
+
 ### 7.4.4. Notification Pipeline Components
+
+Cuando el motor de alertas detecta que se ha superado un umbral, el componente de notificaciones (*Notification Pipeline*) entrega la información contextual al canal adecuado y al integrante responsable de acuerdo con la matriz de responsabilidades del equipo **NeuroDraw**.
+
+#### Matriz de enrutamiento y canales de notificación
+
+| Severidad | Canales de notificación activados | Destinatarios / Responsables | Tiempo objetivo de respuesta | Protocolo de atención |
+| :--- | :--- | :--- | :---: | :--- |
+| **P1 (Crítica)** | Webhook a canal `#alerts-prod` en Discord + Correo electrónico + Creación automática de GitHub Issue (`severity:P1`) | **Diego Requena** (Monitoreo), **Joao Castro** (Team Leader) y responsable técnico del componente afectado (**Miguel Vila** en Backend / **Jean Pool Huaman** en Web). | < 30 minutos | Verificación inmediata de logs, contención o *rollback* al último *tag* estable en Render/Vercel y creación de rama `hotfix/*`. |
+| **P2 (Alta)** | Webhook a canal `#alerts-prod` en Discord + GitHub Issue (`severity:P2`) | Responsable del componente afectado (**Miguel Vila**, **Jean Pool Huaman** o **Joao Castro**) con copia a **Diego Requena**. | < 4 horas | Diagnóstico de causa raíz, corrección en rama `fix/*`, validación en CI y despliegue controlado. |
+| **P3 (Media)** | Notificación nativa en GitHub (checks del Pull Request y correo de GitHub Actions) | Autor del Pull Request y revisor asignado (**Carlos Paredes** / equipo de desarrollo). | < 24 horas | Subsanación antes de aprobar el *merge* a `develop` o `main`. |
+| **P4 (Baja)** | Resumen semanal en GitHub Issues / tablero del Sprint | Todo el equipo **NeuroDraw**. | Próximo Sprint | Incorporación como tarea de mantenimiento o reducción de deuda técnica en el *Backlog*. |
+
+#### Integración de notificaciones en el pipeline de monitoreo
+
+El siguiente paso, integrado al final del flujo `continuous-monitoring.yml`, se ejecuta únicamente cuando alguna comprobación falla (`if: failure()`), enviando una alerta estructurada vía *webhook* al canal de operaciones del equipo y registrando un *Issue* trazable en GitHub sin exponer secretos (gestionados mediante *GitHub Secrets*):
+
+```yaml
+      - name: Notify Team via Webhook on Failure
+        if: failure()
+        env:
+          ALERT_WEBHOOK_URL: \${{ secrets.MONITORING_ALERT_WEBHOOK }}
+        run: |
+          if [ -n "\$ALERT_WEBHOOK_URL" ]; then
+            curl --fail --silent --show-error \
+              -H "Content-Type: application/json" \
+              -X POST \
+              -d "{
+                \"content\": \"[ALERTA P1 - NeuroZen] Fallo detectado en monitoreo continuo. Backend HTTP: ${{ steps.backend_check.outputs.status }} (${{ steps.backend_check.outputs.latency }}s) | Web HTTP: ${{ steps.frontend_check.outputs.status }} \vert{} Landing HTTP:${{ steps.landing_check.outputs.status }}. Revisar ejecución: \${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"
+              }" \
+              "\$ALERT_WEBHOOK_URL"
+          fi
+
+      - name: Register Incident in GitHub Issues
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'incident/active'
+            });
+            if (openIssues.length === 0) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: '[P1] Incidente de disponibilidad detectado en producción',
+                body: `El pipeline de monitoreo continuo detectó una anomalía en la ejecución #${context.runNumber}.\n\n- **Backend API:** HTTP ${{ steps.backend_check.outputs.status }} (Latencia: ${{ steps.backend_check.outputs.latency }}s)\n- **Frontend Web:** HTTP ${{ steps.frontend_check.outputs.status }}\n- **Landing Page:** HTTP ${{ steps.landing_check.outputs.status }}\n- **Detalle:** ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+                labels: ['incident/active', 'severity:P1']
+              });
+            }
+```
+
+#### Flujo de cierre de incidentes y mejora continua
+
+Cada notificación atendida sigue un ciclo de cinco pasos: **detección automática → notificación al responsable → diagnóstico en logs de Render/Vercel/Android → mitigación o *rollback* mediante CI/CD → registro post-incidente**. Las causas raíz identificadas se convierten en nuevas pruebas automatizadas dentro de las suites del Capítulo VI y en criterios de seguimiento para los experimentos del Capítulo VIII, asegurando que la plataforma **NeuroZen** mantenga su estabilidad durante toda su evolución *To-Be*.
 
 ---
 
