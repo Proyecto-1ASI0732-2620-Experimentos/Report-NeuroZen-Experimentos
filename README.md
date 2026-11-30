@@ -7349,21 +7349,429 @@ Las correcciones directas identificadas en la auditoría (enlaces rotos de la La
 
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
+En esta sección se documenta la versión To-Be de NeuroZen. Las condiciones experimentales diseñadas en la sección 8.2 y las correcciones que surgieron de las entrevistas de validación (6.3) y de la auditoría recibida (6.4.2) se implementaron como funcionalidades del producto. Cada cambio se desarrolló en una rama `feature/` según GitFlow, se integró mediante un *pull request* a `main`, pasó por las pruebas automáticas y el análisis estático del pipeline de integración continua (Capítulo VII) y llegó a producción con el pipeline de despliegue continuo. Así, la versión To-Be no se publicó de forma manual, sino con el mismo flujo con el que se entrega el producto.
+
+| Mejora To-Be | Experimento / origen | Producto | Integración | Pipeline de despliegue |
+| :--- | :--- | :--- | :--- | :--- |
+| Camino único al registro, acceso a "Iniciar sesión" y descarga de la app | E1 · hallazgos 11 y 12 | Landing Page | PR #5 (`feature/landing-mejorada`) | Netlify |
+| Disponibilidad visible y edición de fecha y hora en la reserva | E2 · hallazgo 3 · obs. As-Is (Veronica) | Frontend Web + API | API: PR #22 (`feature/backend-disponibilidad`) · Web: `[COMPLETAR: PR]` | Vercel (web, run #23) y Render (API, run #15) |
+| Registro con checklist de contraseña y paso opcional que lleva al test | E3 · hallazgos 6 y 7 | Frontend Web | `[COMPLETAR: PR]` | Vercel |
+| Guía de respiración con vibración y sonido | Obs. As-Is (Ariana) | App Móvil | PR #6 (`feature/mejoras-ux-entrevistas`) | GitHub Actions → GitHub Release v3.3.0 y Firebase App Distribution |
+
 #### 8.3.3.1. To-Be Sprint Backlogs
+
+**Sprint 4 (To-Be)**
+
+- **Sprint Goal:** Entregar la versión To-Be de NeuroZen, implementando en los cuatro productos las condiciones experimentales de E1, E2 y E3 y las correcciones de las entrevistas As-Is y de la auditoría, para validarlas con usuarios en las entrevistas To-Be.
+- **Velocity:** 15 story points de User Stories To-Be (EX-01, EX-03, EX-04, EX-05 y EX-06), más las correcciones de usabilidad registradas como tareas.
+- **Duración:** `[COMPLETAR: dd/mm/2026 – dd/mm/2026]`
+
+**Sprint Backlog Table:**
+
+> Los responsables son la asignación propuesta por producto; ajústenlos si alguien hizo otra tarea.
+
+<div align="center">
+
+<table>
+  <thead>
+    <tr>
+      <th>User Story</th>
+      <th>Work-Item / Task ID</th>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Estimation (h)</th>
+      <th>Assigned To</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>EX-01</td><td>T-TB-01</td><td>Nueva sección principal de la Landing</td><td>Botón primario "Comenzar gratis" hacia el registro, botón "Descargar aplicación Android" y enlace "¿Ya tienes cuenta? Iniciar sesión" (es/en).</td><td>3</td><td>Carlos Paredes</td><td>Done</td></tr>
+    <tr><td>EX-01</td><td>T-TB-02</td><td>Iniciar sesión y Crear cuenta en la cabecera</td><td>Accesos visibles en la barra de navegación, con destino real en la Web App (hallazgos 11 y 12).</td><td>1</td><td>Carlos Paredes</td><td>Done</td></tr>
+    <tr><td>EX-01</td><td>T-TB-03</td><td>Página de descarga del APK</td><td>Página <code>/descargar/</code> con versión, tamaño, requisitos, capturas, pasos de instalación y huella SHA-256.</td><td>3</td><td>Carlos Paredes</td><td>Done</td></tr>
+    <tr><td>EX-01</td><td>T-TB-04</td><td>Etiqueta de Google Analytics en la Landing</td><td>Instalar la etiqueta de Google del flujo web de la Landing y comprobar el envío de datos.</td><td>1</td><td>Carlos Paredes</td><td>Done</td></tr>
+    <tr><td>EX-05</td><td>T-TB-05</td><td>Endpoint de disponibilidad por rango</td><td><code>GET /api/v1/appointments/availability</code> con validación del rango (máximo 92 días).</td><td>4</td><td>Miguel Vila</td><td>Done</td></tr>
+    <tr><td>EX-05</td><td>T-TB-06</td><td>Pruebas del backend en el pipeline</td><td>Suite de pruebas del backend en verde antes del despliegue en Render.</td><td>2</td><td>Miguel Vila</td><td>Done</td></tr>
+    <tr><td>EX-03</td><td>T-TB-07</td><td>Calendario con disponibilidad</td><td>Leyenda Disponible / Sin horarios / Fuera del rango y aviso "Próxima fecha disponible".</td><td>4</td><td>Jean Pool Huaman</td><td>Done</td></tr>
+    <tr><td>EX-04</td><td>T-TB-08</td><td>Editar fecha y hora desde el resumen</td><td>Botones "Editar fecha" y "Editar hora" en el paso 4 de la reserva.</td><td>3</td><td>Jean Pool Huaman</td><td>Done</td></tr>
+    <tr><td>EX-06</td><td>T-TB-09</td><td>Paso opcional que lleva al test</td><td>Paso "Cuéntanos un poco de ti" rotulado como opcional, con "Omitir" y acceso directo al test PSS-10.</td><td>3</td><td>Diego Requena</td><td>Done</td></tr>
+    <tr><td>—</td><td>T-TB-10</td><td>Checklist de contraseña en el registro</td><td>Requisitos visibles de la contraseña (hallazgo 7).</td><td>2</td><td>Diego Requena</td><td>Done</td></tr>
+    <tr><td>—</td><td>T-TB-11</td><td>Pruebas del Frontend Web en el pipeline</td><td>Pruebas unitarias y de integración con Vitest en el job de calidad.</td><td>2</td><td>Jean Pool Huaman</td><td>Done</td></tr>
+    <tr><td>—</td><td>T-TB-12</td><td>Guía de respiración sin mirar la pantalla</td><td>Vibración y sonido en cada fase, con interruptores para activarlos.</td><td>4</td><td>Joao Castro</td><td>Done</td></tr>
+    <tr><td>—</td><td>T-TB-13</td><td>Release v3.3.0 de la App Móvil</td><td>Pipeline quality → smoke → build-release → distribute y publicación del APK en GitHub Releases.</td><td>2</td><td>Joao Castro</td><td>Done</td></tr>
+  </tbody>
+</table>
+
+</div>
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
+En la Landing Page se implementó la condición experimental de E1 y se corrigieron los hallazgos 11 y 12 de la auditoría. La sección principal ofrece ahora un único botón primario, **"Comenzar gratis"**, que abre el registro en la Web App, y un botón secundario rotulado **"Descargar aplicación Android"**. Debajo se aclara el destino de cada uno y se agrega el enlace "¿Ya tienes cuenta? Iniciar sesión". En la cabecera aparecen "Iniciar sesión" y "Crear cuenta", y la página está disponible en español (es_419) e inglés (en_US).
+
+<p align="center">
+  <img src="assets/tb2/landing-hero-es.png" alt="Sección principal de la Landing en español" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.2.1.</b> Sección principal de la Landing Page (es): botón "Comenzar gratis", descarga de la app Android y acceso a "Iniciar sesión".</p>
+
+<p align="center">
+  <img src="assets/tb2/landing-hero-en.png" alt="Sección principal de la Landing en inglés" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.2.2.</b> Sección principal de la Landing Page en inglés (en_US).</p>
+
+<p align="center">
+  <img src="assets/tb2/landing-incognito.png" alt="Landing en ventana de incógnito" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.2.3.</b> Landing Page en una ventana de incógnito, tal como la ve un visitante nuevo, sin sesión ni caché.</p>
+
+Además, se creó la página **`/descargar/`**, que reemplaza la descarga directa sin contexto. Muestra la versión (3.3.0), el tamaño (28 MB), la plataforma (Android 8.0 o superior), capturas de la app, los pasos de instalación y la huella SHA-256 del archivo. También informa que la app se descarga desde la plataforma oficial, sin pasar por tiendas de terceros.
+
+<p align="center">
+  <img src="assets/tb2/landing-descarga-apk.png" alt="Página de descarga del APK" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.2.4.</b> Página de descarga oficial de la app Android (versión 3.3.0, 28 MB).</p>
+
+<p align="center">
+  <img src="assets/tb2/landing-descarga-capturas.png" alt="Capturas de la app en la página de descarga" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.2.5.</b> Capturas de pantalla de la app en la página de descarga.</p>
+
+<p align="center">
+  <img src="assets/tb2/landing-descarga-instrucciones.png" alt="Instrucciones de instalación y huella SHA-256" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.2.6.</b> Descripción de la app, pasos de instalación y datos del archivo, con su huella SHA-256.</p>
+
+**Analítica.** Se instaló en la Landing la etiqueta de Google del flujo web `neurozen` (ID de medición `G-WYLBN7L5F1`). La petición `collect` con respuesta 204, visible en las herramientas de desarrollador del navegador, confirma que la página envía datos a Google Analytics.
+
+<p align="center">
+  <img src="assets/tb2/ga4-flujo-landing.png" alt="Flujo web de la Landing en Google Analytics" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.2.7.</b> Flujo web de la Landing Page en Google Analytics, con medición mejorada activada.</p>
+
+<p align="center">
+  <img src="assets/tb2/ga4-landing-collect.png" alt="Petición collect enviada a Google Analytics" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.2.8.</b> Petición <code>collect</code> hacia Google Analytics (ID <code>G-WYLBN7L5F1</code>) enviada por la Landing Page.</p>
+
+| Funcionalidad implementada | Integración | Estado |
+| :--- | :--- | :---: |
+| Sección principal con CTA claro, acceso a Iniciar sesión, descarga de APK, i18n y accesibilidad | PR #5 (`feature/landing-mejorada`), commit "feat(landing): corregir CTA, agregar login/registro, descarga de APK, i18n y accesibilidad" | Desplegado |
+| Página de descarga del APK v3.3.0 | `[COMPLETAR: PR o commit]` | Desplegado |
+| Etiqueta de Google Analytics | `[COMPLETAR: PR o commit]` | Desplegado |
+
+- **URL en producción:** [https://neurozen-landing.netlify.app/](https://neurozen-landing.netlify.app/)
+- **Página de descarga:** [https://neurozen-landing.netlify.app/descargar/](https://neurozen-landing.netlify.app/descargar/)
+- **Repositorio:** [https://github.com/Proyecto-1ASI0732-2620-Experimentos/NeuroZen-Landing](https://github.com/Proyecto-1ASI0732-2620-Experimentos/NeuroZen-Landing)
+
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
+
+En la Web App (Vue 3 + PrimeVue) se implementaron las condiciones experimentales de E2 y E3 y las correcciones de las entrevistas As-Is y la auditoría.
+
+**Reserva de citas (E2).** El asistente de reserva mantiene sus cuatro pasos (Profesional, Fecha y hora, Tipo y Resumen). En el paso de fecha, el calendario consulta el endpoint de disponibilidad de la API (sección 8.3.3.5), distingue los días disponibles, sin horarios y fuera del rango permitido, y muestra el aviso "Próxima fecha disponible" con un enlace para elegirla. Las horas se presentan en la zona horaria del usuario (America/Lima). En el resumen, los botones **"Editar fecha"** y **"Editar hora"** permiten corregir solo ese dato sin retroceder paso por paso, que era la observación de la entrevistada del Segmento 1 en la validación As-Is.
+
+<p align="center">
+  <img src="assets/tb2/web-reserva-calendario.png" alt="Calendario con próxima fecha disponible" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.1.</b> Calendario de reserva con leyenda de disponibilidad y aviso de la próxima fecha disponible.</p>
+
+<p align="center">
+  <img src="assets/tb2/web-reserva-horarios.png" alt="Selección de horario" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.2.</b> Horarios disponibles del día seleccionado, en la zona horaria America/Lima.</p>
+
+<p align="center">
+  <img src="assets/tb2/web-reserva-tipo-cita.png" alt="Selección del tipo de cita" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.3.</b> Paso 3: selección del tipo de cita con su duración.</p>
+
+<p align="center">
+  <img src="assets/tb2/web-reserva-resumen-editar.png" alt="Resumen con Editar fecha y Editar hora" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.4.</b> Paso 4: resumen de la reserva con los botones "Editar fecha" y "Editar hora".</p>
+
+<p align="center">
+  <img src="assets/tb2/web-reserva-confirmada.png" alt="Cita registrada" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.5.</b> Confirmación: "La cita quedó registrada", con el detalle de la cita y la elección del método de pago.</p>
+
+**Registro y primer uso (E3).** El formulario de registro muestra los requisitos de la contraseña como un checklist que se marca mientras el usuario escribe (hallazgo 7). Después del registro aparece el paso **"Cuéntanos un poco de ti"**, rotulado como "Paso opcional", con el botón "Omitir" y sin obligar a completarlo (hallazgo 6). Su botón principal, "Guardar y continuar al test", lleva directamente al test PSS-10, de modo que el usuario nuevo conoce su nivel de estrés real en su primera sesión. El resultado se muestra en la escala /40, con recomendaciones y el aviso de que es una orientación y no reemplaza un diagnóstico profesional.
+
+<p align="center">
+  <img src="assets/tb2/web-registro-checklist.png" alt="Registro con checklist de contraseña" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.6.</b> Registro con los requisitos de la contraseña a la vista (DNI y correo ocultos en la captura).</p>
+
+<p align="center">
+  <img src="assets/tb2/web-onboarding-paso-opcional.png" alt="Paso opcional del registro" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.7.</b> Paso opcional "Cuéntanos un poco de ti", con "Omitir" y acceso directo al test.</p>
+
+<p align="center">
+  <img src="assets/tb2/web-test-pregunta-1.png" alt="Pregunta 1 del test" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.8.</b> Test PSS-10 iniciado desde el registro (pregunta 1 de 10).</p>
+
+<p align="center">
+  <img src="assets/tb2/web-test-pregunta-10.png" alt="Pregunta 10 del test" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.9.</b> Última pregunta del test PSS-10.</p>
+
+<p align="center">
+  <img src="assets/tb2/web-test-resultado.png" alt="Resultado del test" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.10.</b> Resultado del test (22/40, estrés moderado), con recomendaciones y aviso de que no reemplaza un diagnóstico.</p>
+
+**Pruebas en el pipeline.** El workflow `ci-frontend.yml` ejecuta el job de calidad (lint, pruebas, cobertura y SonarQube), publica la imagen Docker y despliega en Vercel. En la ejecución #23 (merge del PR #6) el reporte de Vitest registró **50 archivos de prueba y 249 pruebas aprobadas**, Entre ellas está `tests/integration/auditFixes.spec.js` (13 pruebas), que cubre las correcciones de la auditoría y las entrevistas: por ejemplo, que un usuario nuevo vea el panel de Inicio vacío, sin datos de ejemplo (`newUser_shouldSeeEmptyStateWithoutSampleData`), y que al editar la hora desde el resumen se conserven los demás datos (`editTimeFromSummary_shouldKeepOtherDataAndReturnToSummary`).
+
+<p align="center">
+  <img src="assets/tb2/ci-web-summary.png" alt="Resumen del pipeline del Frontend Web" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.11.</b> Pipeline del Frontend Web (ejecución #23): calidad, imagen Docker y despliegue en Vercel, con 249 pruebas aprobadas.</p>
+
+<p align="center">
+  <img src="assets/tb2/ci-web-tests-1.png" alt="Log de pruebas del Frontend Web, parte 1" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.12.</b> Log de las pruebas unitarias y de integración del Frontend Web (parte 1).</p>
+
+<p align="center">
+  <img src="assets/tb2/ci-web-tests-2.png" alt="Log de pruebas del Frontend Web, parte 2" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.13.</b> Log de las pruebas del Frontend Web (parte 2).</p>
+
+<p align="center">
+  <img src="assets/tb2/ci-web-tests-3.png" alt="Log de pruebas del Frontend Web, parte 3" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.3.14.</b> Cierre del log: 50 archivos y 249 pruebas aprobadas.</p>
+
+| Funcionalidad implementada | Integración | Estado |
+| :--- | :--- | :---: |
+| Calendario con disponibilidad y próxima fecha disponible | `[COMPLETAR: PR o commit]` | Desplegado |
+| Editar fecha y hora desde el resumen | `[COMPLETAR]` | Desplegado |
+| Checklist de contraseña y paso opcional que lleva al test | `[COMPLETAR]` | Desplegado |
+
+- **URL en producción:** [https://neurozen-web-frontend.vercel.app](https://neurozen-web-frontend.vercel.app)
+- **Repositorio:** [https://github.com/Proyecto-1ASI0732-2620-Experimentos/neurozen_web_frontend](https://github.com/Proyecto-1ASI0732-2620-Experimentos/neurozen_web_frontend)
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
+En la aplicación Android (Kotlin + Jetpack Compose) se implementaron las mejoras de UX surgidas de las entrevistas, integradas en el PR #6 (`feature/mejoras-ux-entrevistas`, commit "feat: mejoras de UX tras entrevistas"). La principal responde a la observación de la entrevistada del Segmento 2: la respiración guiada solo se podía seguir mirando la pantalla. Ahora el ejercicio incluye la sección **"Guía sin mirar la pantalla"**, con interruptores de **vibración** (un pulso al inhalar, dos al sostener y uno largo al exhalar) y de **sonido** (un tono suave al cambiar de fase). La detección de crisis de ZenBot no se modificó.
+
+<p align="center">
+  <img src="assets/tb2/movil-respiracion-vibracion-sonido.jpg" alt="Respiración guiada con vibración y sonido" width="280px" />
+  &nbsp;&nbsp;
+  <img src="assets/tb2/movil-respiracion-inhala.jpg" alt="Respiración guiada en la fase de inhalar" width="280px" />
+  &nbsp;&nbsp;
+  <img src="assets/tb2/movil-bienestar.jpg" alt="Pantalla Bienestar" width="280px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.1.</b> Respiración guiada con la "Guía sin mirar la pantalla" (vibración y sonido activados), fase de inhalar y pantalla Bienestar desde la que se accede al ejercicio. Capturas tomadas en un teléfono real.</p>
+
+**Publicación.** La versión **3.3.0** se publicó en GitHub Releases con el APK y su huella SHA-256, y se puede descargar desde la página oficial de la Landing (sección 8.3.3.2).
+
+<p align="center">
+  <img src="assets/tb2/movil-release-v3-3-0.png" alt="Release NeuroZen Mobile v3.3.0" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.2.</b> Release "NeuroZen Mobile v3.3.0" en GitHub, con funcionalidades e instrucciones de instalación.</p>
+
+<p align="center">
+  <img src="assets/tb2/movil-release-assets.png" alt="Archivos del release v3.3.0" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.3.</b> Archivos del release: APK con su huella SHA-256 y código fuente.</p>
+
+<p align="center">
+  <img src="assets/tb2/movil-descarga-desde-landing.png" alt="Descarga de la app desde la Landing" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.4.</b> La versión 3.3.0 disponible para descargar desde la Landing Page.</p>
+
+**Pipeline.** El workflow `pipeline.yml` (NeuroZen Android CI CD) ejecuta cuatro jobs: `quality` (pruebas unitarias, cobertura y lint), `smoke` (pruebas instrumentadas), `build-release` (APK y bundle firmados) y `distribute` (entrega a los testers). La ejecución #15, del merge del PR #6, terminó con éxito en 17 min 32 s y generó 3 artefactos. El workflow "CD - Production Mobile (GitHub Release)" publicó la etiqueta `v3.3.0`.
+
+<p align="center">
+  <img src="assets/tb2/movil-actions-workflows.png" alt="Ejecuciones de los workflows de la App Móvil" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.5.</b> Ejecuciones de los workflows de la App Móvil, incluido el release <code>v3.3.0</code> y el PR de mejoras de UX.</p>
+
+<p align="center">
+  <img src="assets/tb2/movil-pipeline-run15.png" alt="Pipeline de la App Móvil, ejecución 15" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.6.</b> Ejecución #15 del pipeline: quality, smoke, build-release y distribute en verde.</p>
+
+<p align="center">
+  <img src="assets/tb2/movil-quality-smoke-summary.png" alt="Resumen de quality y smoke" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.7.</b> Resumen de los jobs <code>quality</code> y <code>smoke</code> con resultado exitoso.</p>
+
+<p align="center">
+  <img src="assets/tb2/movil-build-release-summary.png" alt="Resumen de build-release" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.8.</b> Resumen del job <code>build-release</code> (<code>assembleRelease</code> y <code>bundleRelease</code>).</p>
+
+<p align="center">
+  <img src="assets/tb2/movil-job-distribute.png" alt="Job distribute" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.9.</b> Job <code>distribute</code>: entrega de la versión a los testers.</p>
+
+<p align="center">
+  <img src="assets/tb2/ci-movil-tests-1.png" alt="Log de pruebas de la App Móvil, parte 1" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.10.</b> Log del paso "Unit tests, coverage and lint" (inicio).</p>
+
+<p align="center">
+  <img src="assets/tb2/ci-movil-tests-2.png" alt="Log de pruebas de la App Móvil, parte 2" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.11.</b> Pruebas unitarias, reporte de cobertura y lint: <code>BUILD SUCCESSFUL</code>.</p>
+
+<p align="center">
+  <img src="assets/tb2/ci-movil-tests-3.png" alt="Log de pruebas de la App Móvil, parte 3" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.4.12.</b> Publicación de los reportes de pruebas como artefacto y Quality Gate de SonarQube.</p>
+
+- **Descarga del APK:** [GitHub Releases](https://github.com/Proyecto-1ASI0732-2620-Experimentos/NeuroZen_AppMovil/releases) y [página de descarga](https://neurozen-landing.netlify.app/descargar/)
+- **Repositorio:** [https://github.com/Proyecto-1ASI0732-2620-Experimentos/NeuroZen_AppMovil](https://github.com/Proyecto-1ASI0732-2620-Experimentos/NeuroZen_AppMovil)
+
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
+
+En la API (ASP.NET Core) se implementó el endpoint de disponibilidad que necesita la reserva de la Web App (EX-05), integrado en el PR #22 (`feature/backend-disponibilidad`, commit "feat(api): disponibilidad por rango y validaciones para el frontend"). Devuelve, para cada día del rango, los horarios libres del psicólogo, y la próxima fecha disponible.
+
+| Método | Endpoint | Parámetros | Respuestas | User Story |
+| :---: | :--- | :--- | :--- | :---: |
+| GET | `/api/v1/appointments/availability` | `professionalId` (int64), `startDate` y `endDate` (formato `YYYY-MM-DD`, máximo 92 días), `durationMinutes` (opcional, 60 por defecto) | 200: `professionalId`, `timeZone`, `slotMinutes`, `days` (cada fecha con sus `slots`) y `nextAvailableDate` (puede ser posterior a `endDate` o `null`)<br>400: datos inválidos, con el detalle por campo | EX-05 |
+
+Las fechas y los horarios se calculan en la zona horaria America/Lima (UTC-5) y las citas se guardan en UTC. Un usuario puede consultar cualquier psicólogo verificado; un psicólogo solo puede consultar su propio perfil. El endpoint requiere autenticación.
+
+**Respuesta 200.** La consulta del psicólogo 3 entre el 30/11/2026 y el 06/12/2026 devolvió los siete días del rango; en ese periodo el profesional no tenía horarios libres, por lo que cada día tiene `slots` vacío y `nextAvailableDate` es `null`. Este es el caso que la Web App muestra como "Sin horarios".
+
+<p align="center">
+  <img src="assets/tb2/api-availability-request-200.png" alt="Parámetros de la consulta de disponibilidad" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.5.1.</b> Consulta del endpoint de disponibilidad en Swagger con un rango válido.</p>
+
+<p align="center">
+  <img src="assets/tb2/api-availability-200.png" alt="Respuesta 200 del endpoint de disponibilidad" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.5.2.</b> Respuesta 200 con la zona horaria, la duración y los días del rango (token de sesión oculto).</p>
+
+<p align="center">
+  <img src="assets/tb2/api-availability-200-fin.png" alt="Final de la respuesta 200" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.5.3.</b> Final de la respuesta 200, con <code>nextAvailableDate</code>.</p>
+
+**Respuesta 400.** Con la fecha final anterior a la inicial, la API rechaza la solicitud con el mensaje "Hay datos inválidos en la solicitud" y el detalle "endDate no puede ser anterior a startDate".
+
+<p align="center">
+  <img src="assets/tb2/api-availability-request-400.png" alt="Consulta con rango invertido" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.5.4.</b> Consulta con el rango de fechas invertido.</p>
+
+<p align="center">
+  <img src="assets/tb2/api-availability-400.png" alt="Respuesta 400 del endpoint de disponibilidad" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.5.5.</b> Respuesta 400 con el error de validación de <code>endDate</code> (token de sesión oculto).</p>
+
+**Pruebas en el pipeline.** El workflow `pipeline.yml` del backend ejecuta `build-and-test`, `publish` y `deploy`. En la ejecución #15, del merge del PR #22, se aprobaron **346 pruebas, sin fallos**, y se generó el reporte de cobertura antes de desplegar en Render.
+
+<p align="center">
+  <img src="assets/tb2/ci-backend-summary.png" alt="Pipeline del backend" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.5.6.</b> Pipeline del backend (ejecución #15): build-and-test, publish y deploy en verde.</p>
+
+<p align="center">
+  <img src="assets/tb2/ci-backend-tests.png" alt="Log de pruebas del backend" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.5.7.</b> Paso "Run all tests": 346 pruebas aprobadas y 0 fallidas, con reporte de cobertura.</p>
+
+- **Swagger en producción:** [https://neurozen-backend-mobile.onrender.com/swagger/index.html](https://neurozen-backend-mobile.onrender.com/swagger/index.html)
+- **Repositorio:** [https://github.com/Proyecto-1ASI0732-2620-Experimentos/neurozen_web_backend](https://github.com/Proyecto-1ASI0732-2620-Experimentos/neurozen_web_backend)
 
 #### 8.3.3.6. Team Collaboration Insights
 
+Durante el Sprint 4 el equipo trabajó en paralelo sobre los cuatro productos. Los cambios se desarrollaron en ramas `feature/`, se escribieron con Conventional Commits (`feat(api): ...`, `feat(landing): ...`, `fix(sonar): ...`) y se integraron a `main` mediante *pull requests*, cada uno validado por el pipeline del repositorio.
+
+| Repositorio | Contribuidores en GitHub Insights (commits a `main`) | Pull requests del sprint |
+| :--- | :--- | :--- |
+| NeuroZen-Landing | charlie404x (8), YunyinProgram (5), Copilot (2) — últimos 3 meses | `[COMPLETAR]` |
+| neurozen_web_frontend | charlie404x (18) — últimos 6 meses | #5 `feature/landing-mejorada`, #6 `feature/admin-comprobar-solicitudes` |
+| NeuroZen_AppMovil | charlie404x (11), YunyinProgram (3) — últimos 3 meses | #6 `feature/mejoras-ux-entrevistas` |
+| neurozen_web_backend | Ax3LJnr (26), charlie404x (18), YunyinProgram (1) — últimos 3 meses | #22 `feature/backend-disponibilidad` |
+
+> Agreguen a qué integrante corresponde cada usuario de GitHub (por ejemplo, "charlie404x – [nombre]").
+
+<p align="center">
+  <img src="assets/tb2/insights-landing.png" alt="Contribuidores de la Landing" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.1.</b> GitHub Insights → Contributors del repositorio de la Landing Page.</p>
+
+<p align="center">
+  <img src="assets/tb2/insights-web.png" alt="Contribuidores del Frontend Web" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.2.</b> GitHub Insights → Contributors del repositorio del Frontend Web.</p>
+
+<p align="center">
+  <img src="assets/tb2/insights-movil.png" alt="Contribuidores de la App Móvil" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.3.</b> GitHub Insights → Contributors del repositorio de la App Móvil.</p>
+
+<p align="center">
+  <img src="assets/tb2/insights-backend.png" alt="Contribuidores del backend" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.4.</b> GitHub Insights → Contributors del repositorio del backend.</p>
+
+<p align="center">
+  <img src="assets/tb2/commits-web-1.png" alt="Commits del Frontend Web, parte 1" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.5.</b> Commits del Frontend Web en <code>main</code> (26/11/2026), incluidos los PR #5 y #6.</p>
+
+<p align="center">
+  <img src="assets/tb2/commits-web-2.png" alt="Commits del Frontend Web, parte 2" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.6.</b> Commits anteriores del Frontend Web (17 y 18/11/2026).</p>
+
+<p align="center">
+  <img src="assets/tb2/commits-movil-1.png" alt="Commits de la App Móvil, parte 1" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.7.</b> Commits de la App Móvil en <code>main</code>, con el PR #6 de mejoras de UX tras las entrevistas.</p>
+
+<p align="center">
+  <img src="assets/tb2/commits-movil-2.png" alt="Commits de la App Móvil, parte 2" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.8.</b> Commits anteriores de la App Móvil.</p>
+
+<p align="center">
+  <img src="assets/tb2/commits-backend-1.png" alt="Commits del backend, parte 1" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.9.</b> Commits del backend en <code>main</code>, con el PR #22 de disponibilidad.</p>
+
+<p align="center">
+  <img src="assets/tb2/commits-backend-2.png" alt="Commits del backend, parte 2" width="850px" />
+</p>
+<p align="center"><b>Figura 8.3.3.6.10.</b> Commits anteriores del backend.</p>
+
+---
+
 ### 8.3.4. To-Be Validation Interviews
 
+Las entrevistas To-Be validan con usuarios la versión corregida de NeuroZen. Cada tarea vuelve a probar una observación de las entrevistas As-Is (6.3) o un hallazgo de la auditoría (6.4.2), para comprobar si la corrección resolvió el problema. Además, en el Segmento 2 las entrevistas son la fuente principal para entender cuándo y por qué los trabajadores con horario flexible usan ZenBot y los ejercicios rápidos (experimento exploratorio E4).
+
 #### 8.3.4.1. Diseño de Entrevistas
+
+Se mantiene el protocolo de la sección 6.3.1: sesión grabada con pantalla compartida y cámara encendida, pensamiento en voz alta (*Thinking Aloud*), el moderador lee cada tarea sin indicar dónde hacer clic y cada entrevista dura de 4 a 5 minutos. Se prepararon seis guiones distintos (A1 a A6), tres por segmento, y las sesiones se consolidan en un único video editado. Antes de empezar, el moderador explica que la sesión se grabará solo para uso académico, que no se guarda lo que el participante escriba en ZenBot y que puede detenerla cuando quiera; el consentimiento verbal queda grabado.
+
+| Parte | Contenido | Tiempo aproximado |
+| :--- | :--- | :---: |
+| A. Bienvenida y consentimiento | Presentación, datos del participante (nombre, edad, distrito y ocupación) y consentimiento. | 00:00 – 00:40 |
+| B. Tareas | Cuatro tareas To-Be según el guion, con pensamiento en voz alta. | 00:40 – 03:40 |
+| C. Preguntas de cierre | Preguntas abiertas sobre cada mejora. | 03:40 – 04:30 |
+
+| ID | Segmento | Ruta | Enfoque del guion | Mejoras que valida |
+| :---: | :--- | :--- | :--- | :--- |
+| A1 | 1 · Formal, jornada extensa | Landing Page (computadora) → Frontend Web | Primer uso: registro, paso opcional y test | CTA de la Landing (H11), textos de ayuda y paso opcional (H6, H7), primer uso (H2), escala del test |
+| A2 | 1 · Formal, jornada extensa | Landing Page (computadora) → Frontend Web | Reserva de cita ajustada al presupuesto | Iniciar sesión (H12), tarjeta del psicólogo (H4), calendario con disponibilidad (H3), editar hora desde el resumen (obs. As-Is) |
+| A3 | 1 · Formal, jornada extensa | Landing Page (computadora) → Frontend Web | Plan gratuito, registro de estrés y seguimiento | Planes (H13), botón Guardar con más contraste (obs. As-Is), escala de estrés (H14), controles de visualización (H9) |
+| A4 | 2 · Independiente / flexible | Landing Page (celular) → App Móvil | Entrada desde redes y pausa con ZenBot | Botón principal claro (obs. As-Is), resumen en el inicio (obs. As-Is), ZenBot (E4), respiración con vibración (obs. As-Is) |
+| A5 | 2 · Independiente / flexible | Landing Page (celular) → App Móvil | Momento real de presión y seguimiento de citas | Uso real de la app (E4), registro de desencadenante (H14), estados de citas (H17) |
+| A6 | 2 · Independiente / flexible | Landing Page (celular) → descarga → App Móvil | Instalar la app, recuperar el acceso y pausa breve | Descarga desde la Landing, recuperación de contraseña (H15), guía háptica y sonora (obs. As-Is), resumen en el inicio |
+
+Ariana Robles, participante de la validación As-Is del Segmento 2 (sección 6.3.2), repitió la sesión con la versión To-Be, lo que permite comparar el antes y el después con la misma persona.
+
+Los guiones completos, con la introducción del moderador, las tareas, lo que debe hacer el entrevistado, lo que se observa y las preguntas de cierre, se adjuntan en el archivo complementario de guiones de entrevistas To-Be.
+
+
 
 #### 8.3.4.2. Registro de Entrevistas
 
